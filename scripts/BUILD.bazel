@@ -1,0 +1,57 @@
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+package(default_visibility = ["//visibility:public"])
+
+sh_binary(
+    name = "check_runbooks",
+    srcs = ["//tools:run_python.sh"],
+    args = ["scripts/check-runbooks.py"],
+)
+
+sh_binary(
+    name = "plugin_selfcheck",
+    srcs = ["//tools:run_python.sh"],
+    args = ["scripts/plugin_selfcheck.py"],
+)
+
+sh_binary(
+    name = "generate_agents",
+    srcs = ["//tools:run_python.sh"],
+    args = ["scripts/generate_runbook_agents.py"],
+)
+
+sh_binary(
+    name = "generate_skills",
+    srcs = ["//tools:run_python.sh"],
+    args = ["scripts/generate_runbook_skills.py"],
+)
+
+[
+    sh_test(
+        name = name,
+        srcs = ["//tools:unittest.sh"],
+        args = [
+            "scripts",
+            name + ".py",
+        ],
+        data = glob(["*.py"]) + ["//:repo_files"],
+        env_inherit = ["PATH"],
+    )
+    for name in [
+        "test_check_runbooks",
+        "test_generate_runbook_agents",
+        "test_generate_runbook_skills",
+        "test_plugin_selfcheck",
+    ]
+]
+
+test_suite(
+    name = "all",
+    tests = [
+        ":test_check_runbooks",
+        ":test_generate_runbook_agents",
+        ":test_generate_runbook_skills",
+        ":test_plugin_selfcheck",
+    ],
+)

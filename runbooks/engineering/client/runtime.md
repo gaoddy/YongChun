@@ -23,7 +23,7 @@ agent:
 - 状态作用域、刷新与失效规则按客户端分层执行；跨页面共享的数据单独定义生命周期。
 - 本地缓存与持久化数据在升级、回滚或切换环境后可能不兼容，验证前先清除；只有版本升级确实需要时才引入迁移逻辑。
 - 实机验证优先使用稳定设备与非 debug 构建，不将不稳定的 debug 运行作为默认验证方式。
-- 构建与本地启动入口见[Make 构建入口](../../implementation/make.md)，不手写等效命令。
+- 构建与本地启动入口见[Bazel 构建入口](../../implementation/bazel.md)，不手写等效命令。
 
 ## 步骤
 
@@ -44,4 +44,4 @@ agent:
 
 - [客户端发布](../../delivery/client-release.md)
 - [Flutter 构建](flutter-build.md)
-- [Make 构建入口](../../implementation/make.md)
+- [Bazel 构建入口](../../implementation/bazel.md)

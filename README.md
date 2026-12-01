@@ -67,7 +67,7 @@ codex plugin add yongchun@yongchun
 
 Codex 没有插件斜杠命令，加载时会把 `codex-commands/` 的命令转换为 `source-command-<name>` skill。命令正文统一用「用户本次请求」这类通用表述，不写 `$ARGUMENTS`、编号占位符、`{{...}}`、`` !` `` 或 `@` 开头的 token，含这些内容的命令会被 Codex 跳过；Claude Code 在正文没有占位符时把参数以 `ARGUMENTS: <原文>` 追加到末尾，因此两端正文一致，两个命令目录的差异只剩引用 runbook 的写法。插件钩子需要在本机确认信任，安装后按 Codex 提示审核。
 
-Codex 插件清单不支持 `agents` 字段，安装插件不会带上 agent。需要时在 runbook 仓库执行 `python3 scripts/generate_runbook_agents.py --install-codex <项目目录>`，把 `codex-agents/*.toml` 安装到项目的 `.codex/agents/`；规则见[Runbook 与 Agent/Skill 映射](runbooks/runbook-agent-skill-mapping.md)。
+Codex 插件清单不支持 `agents` 字段，安装插件不会带上 agent。需要时在 runbook 仓库执行 `bazel run //scripts:generate_agents -- --install-codex <项目目录>`，把 `codex-agents/*.toml` 安装到项目的 `.codex/agents/`；规则见[Runbook 与 Agent/Skill 映射](runbooks/runbook-agent-skill-mapping.md)。
 
 ### 本仓库结构
 
@@ -76,6 +76,9 @@ AGENTS.md                 本仓库的根规则与场景触发表
 CLAUDE.md                 入口，指向 AGENTS.md
 README.md                 本说明
 LICENSE                   MIT 许可证
+.bazelversion             固定的 Bazel 版本
+MODULE.bazel              Bazel 模块与依赖声明
+BUILD.bazel               根包：仓库文件与 skill 测试
 .claude-plugin/           Claude Code 插件与 marketplace 清单
 .codex-plugin/            Codex 插件清单
 .agents/plugins/          Codex marketplace 登记
@@ -88,7 +91,8 @@ skills/                   双端共用的 skill，按域分目录
 ├── worktree/             worktree 创建与守卫
 └── delivery/             合并队列交付
 hooks/                    UserPromptSubmit 路由提示与 PreToolUse worktree 守卫
-scripts/                  校验脚本与测试
+scripts/                  校验脚本、测试与 Bazel target
+tools/                    Bazel run/test 的 sh 包装脚本
 runbooks/
 ├── README.md             目录树与项目基线
 ├── index.md              全局索引：全部 runbook 登记
@@ -123,7 +127,7 @@ runbooks/
 - 场景与必读对应见 <runbook 仓库>/runbooks/index.md；修改代码、文档或配置前按场景读取对应 runbook。
 - 项目特有场景在本文件补充入口，指向上述 runbook；不复制 runbook 内容。
 - runbook 与本文件冲突时以 runbook 为准，并修正本文件。
-- 项目事实：服务端目录 `<...>`、客户端目录 `<...>`、首个版本 `<...>`、框架 `<...>`、构建与迁移命令见[构建入口](runbooks/implementation/make.md)。
+- 项目事实：服务端目录 `<...>`、客户端目录 `<...>`、首个版本 `<...>`、框架 `<...>`、构建与迁移命令见[构建入口](runbooks/implementation/bazel.md)。
 ```
 
 确需项目内独有的流程时，新增一篇独立 runbook 并在项目 `AGENTS.md` 声明其位置；不要分叉整套 `runbooks/`。

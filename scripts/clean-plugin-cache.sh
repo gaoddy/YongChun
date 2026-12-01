@@ -26,11 +26,14 @@ for dir in .worktrees .claude output tmp docs/plan; do
     rm -rf "${cache:?}/$dir"
 done
 
+# Bazel 在工作区根创建的 convenience symlink 不进入插件缓存。
+find "$cache" -maxdepth 1 -name 'bazel-*' -exec rm -rf {} + 2>/dev/null
+
 find "$cache" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null
 find "$cache" -type f \( -name .DS_Store -o -name '*.log' \) -delete 2>/dev/null
 
-if [ -e "$cache/.worktrees" ]; then
-    echo "清理插件缓存: $cache/.worktrees 仍存在" >&2
+if [ -e "$cache/.worktrees" ] || [ -n "$(find "$cache" -maxdepth 1 -name 'bazel-*' -print -quit 2>/dev/null)" ]; then
+    echo "清理插件缓存: $cache 仍包含运行时目录" >&2
     exit 1
 fi
 

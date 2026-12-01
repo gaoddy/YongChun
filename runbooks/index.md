@@ -112,7 +112,7 @@
 | 草案、方案探讨与技术咨询的结论记录 | [implementation/discussion-record.md](implementation/discussion-record.md) |
 | 判断修改任务是否需要创建 worktree | [implementation/worktree-timing.md](implementation/worktree-timing.md) |
 | 创建 worktree、切换分支与清理 | [implementation/worktree.md](implementation/worktree.md) |
-| 构建、测试、静态检查与本地运行入口 | [implementation/make.md](implementation/make.md) |
+| 构建、测试、静态检查与本地运行入口 | [implementation/bazel.md](implementation/bazel.md) |
 | 补充测试与执行验证 | [implementation/testing.md](implementation/testing.md) |
 | 服务端部署、发布、配置变更与回滚 | [delivery/server-deploy.md](delivery/server-deploy.md) |
 | 客户端灰度发布、强制更新与回滚 | [delivery/client-release.md](delivery/client-release.md) |

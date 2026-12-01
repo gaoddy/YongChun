@@ -86,6 +86,12 @@ class PluginSelfcheckTest(unittest.TestCase):
         self.assertEqual(1, result.returncode)
         self.assertIn("不应包含 .worktrees", result.stdout)
 
+    def test_reports_bazel_symlink_in_cache(self):
+        (self.cache_root / "yongchun/yongchun/1.0.0/bazel-bin").symlink_to(self.tmp)
+        result = self.run_script()
+        self.assertEqual(1, result.returncode)
+        self.assertIn("不应包含 bazel-bin", result.stdout)
+
     def test_requires_installed_cache_when_asked(self):
         shutil.rmtree(self.cache_root)
         self.assertEqual(0, self.run_script().returncode)

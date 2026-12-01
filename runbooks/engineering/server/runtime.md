@@ -43,4 +43,4 @@ agent:
 ## 相关
 
 - [服务架构方案生成](architecture/index.md)
-- [Make 构建入口](../../implementation/make.md)
+- [Bazel 构建入口](../../implementation/bazel.md)

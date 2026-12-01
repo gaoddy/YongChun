@@ -8,7 +8,7 @@ agent:
 ## 适用场景
 
 - 需要在本机终端执行命令：构建、测试、静态检查、生成、迁移、检索、排查与状态查询。
-- 本文只规定命令怎么执行；构建入口见[Make 构建入口](make.md)，工作区隔离见[Worktree 与分支](worktree.md)，失败定位见[问题排查](../problems/troubleshooting.md)。
+- 本文只规定命令怎么执行；构建入口见[Bazel 构建入口](bazel.md)，工作区隔离见[Worktree 与分支](worktree.md)，失败定位见[问题排查](../problems/troubleshooting.md)。
 
 ## 前置读取
 
@@ -76,5 +76,5 @@ agent:
 ## 相关
 
 - [任务执行与交付](change-delivery.md)
-- [Make 构建入口](make.md)
+- [Bazel 构建入口](bazel.md)
 - [补充测试与验证](testing.md)

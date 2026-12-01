@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """插件安装后自检：源码清单与已安装缓存是否一致。
 
-用法：python3 scripts/plugin_selfcheck.py [--source-root DIR] [--cache-root DIR] [--require-installed]
+用法：bazel run //scripts:plugin_selfcheck -- [--source-root DIR] [--cache-root DIR] [--require-installed]
 
 检查项：
 - 双端清单声明的版本一致，声明的技能组目录存在且各含 SKILL.md；
@@ -105,6 +105,8 @@ def check_cache(cache, root, claude, codex):
     for entry in FORBIDDEN_IN_CACHE:
         if (cache / entry).exists():
             problems.append(f"{cache}: 不应包含 {entry}")
+    for entry in cache.glob("bazel-*"):
+        problems.append(f"{cache}: 不应包含 {entry.name}")
 
     required = ("runbooks/index.md", "hooks/hooks.json")
     for entry in required:

@@ -42,7 +42,7 @@
 - Agent 与 skill 产物分别由 `scripts/generate_runbook_agents.py` 与 `scripts/generate_runbook_skills.py` 从 runbook frontmatter 生成：Claude Code agent 在 `agents/`，Codex agent 在 `codex-agents/`，启用项的 skill 薄壳在 `skills/runbooks/`；生成物提交、禁止手改，规则见 [Runbook 与 Agent/Skill 映射](runbooks/runbook-agent-skill-mapping.md)。
 - 项目初始化的声明模板与取值填写见[项目初始化](runbooks/implementation/project-init.md)；产品定义收集见[产品初始化](runbooks/product/product-init.md)。
 - worktree 的唯一创建入口是 `skills/worktree/worktree-guard/scripts/worktree_create.sh`，绕过它的 `git worktree add` 由 `skills/worktree/worktree-guard/scripts/worktree_guard.sh` 在插件 `PreToolUse` 钩子中拒绝；规则与钩子配置见[Worktree 与分支](runbooks/implementation/worktree.md)。
-- 本仓库的校验入口是 `python3 scripts/check-runbooks.py`（索引、链接、锚点、前置图、章节、占位符、命令引用、agent/skill frontmatter 与生成物漂移、双端插件清单），退出码 0 为通过；该脚本只校验本仓库自身，不随插件提供给接入项目，接入项目不得调用；skill 执行器测试入口是 `python3 -m unittest discover -s skills/delivery/delivery-merge-queue/scripts` 与 `python3 -m unittest discover -s skills/worktree/worktree-guard/scripts`，插件安装自检入口是 `python3 scripts/plugin_selfcheck.py`，测试为 `python3 -m unittest discover -s scripts -p 'test_*.py'`；不定义构建、测试、生成、迁移与本地启动目标，接入项目按 [Make 构建入口](runbooks/implementation/make.md) 自行登记。
+- 本仓库的构建与测试入口是 Bazel：`bazel run //scripts:check_runbooks`（索引、链接、锚点、前置图、章节、占位符、命令引用、agent/skill frontmatter 与生成物漂移、双端插件清单），退出码 0 为通过；该 target 只校验本仓库自身，不随插件提供给接入项目，接入项目不得调用；skill 执行器测试入口是 `bazel test //:test_skill_delivery` 与 `bazel test //:test_skill_worktree`，插件安装自检入口是 `bazel run //scripts:plugin_selfcheck`，测试为 `bazel test //scripts:all`；构建与生成 target 由根 `BUILD.bazel` 与 `scripts/BUILD.bazel` 登记，接入项目按 [Bazel 构建入口](runbooks/implementation/bazel.md) 自行登记。
 - 插件双端分发：Claude Code 通过 GitHub marketplace `gaoddy/YongChun` 安装，清单在 `.claude-plugin/`，命令在 `claude-commands/`；Codex 通过 `codex plugin marketplace add gaoddy/YongChun` 安装，清单在 `.codex-plugin/`，命令在 `codex-commands/`（Codex 会把命令转换为 `source-command-*` skill）。两端共用 `skills/`、`hooks/hooks.json` 与 `runbooks/`；skill 按分组目录在两端清单的 `skills` 数组声明，手写 skill 与由 runbook 生成的薄壳同在此目录，生成规则见 [Runbook 与 Agent/Skill 映射](runbooks/runbook-agent-skill-mapping.md)；命令只做路由与执行契约，规则以 runbook 为准。
 - 开发阶段只向 `develop` 提交与合并；推送按协作原则 9 执行。正式发版按[版本发布](runbooks/delivery/version-release.md)执行，快进合并到 `main`，以 `.claude-plugin/plugin.json` 的 `version` 打 `v<version>` annotated tag 并推送。
 
@@ -92,7 +92,7 @@
 | 草案、方案探讨或技术咨询，需持续记录结论 | [runbooks/implementation/discussion-record.md](runbooks/implementation/discussion-record.md) |
 | 任务开始前判断是否需要创建 worktree | [runbooks/implementation/worktree-timing.md](runbooks/implementation/worktree-timing.md) |
 | 创建或清理 worktree、切换分支，或并行派发子 agent | [runbooks/implementation/worktree.md](runbooks/implementation/worktree.md) |
-| 构建、测试、静态检查、本地运行 | [runbooks/implementation/make.md](runbooks/implementation/make.md) |
+| 构建、测试、静态检查、本地运行 | [runbooks/implementation/bazel.md](runbooks/implementation/bazel.md) |
 | 引入、升级或移除技术依赖 | [runbooks/engineering/tech-change.md](runbooks/engineering/tech-change.md) |
 | 新增或调整目录、模块归属、命名与业务对象登记 | [runbooks/engineering/directory-structure.md](runbooks/engineering/directory-structure.md) |
 | 评估历史设计与遗留代码可否移除，或新人接手的认知成本与简化 | [runbooks/engineering/codebase-audit.md](runbooks/engineering/codebase-audit.md) |

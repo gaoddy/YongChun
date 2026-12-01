@@ -19,6 +19,9 @@ output/
 tmp/
 *.log
 
+# Bazel 输出与工作区符号链接
+bazel-*
+
 # 本地设计、计划与报告（不提交）
 .superpowers/
 

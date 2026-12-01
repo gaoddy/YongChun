@@ -15,4 +15,4 @@ argument-hint: <任务描述>
 4. 按验证矩阵执行构建、检查与测试；失败不得跳过或放宽断言。
 5. 同一任务回写文档，提交前检查 `git diff`，合并前删除计划目录。
 
-完成判定：验证矩阵通过、`git diff` 只含任务范围、文档已回写、计划目录已清理；本仓库另需 `python3 scripts/check-runbooks.py` 退出 0。
+完成判定：验证矩阵通过、`git diff` 只含任务范围、文档已回写、计划目录已清理；本仓库另需 `bazel run //scripts:check_runbooks` 退出 0。

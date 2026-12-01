@@ -1,0 +1,55 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "repo_files",
+    srcs = glob(
+        ["**"],
+        exclude = [
+            ".git",
+            ".git/**",
+            ".worktrees/**",
+            ".superpowers/**",
+            "docs/plan/**",
+            "output/**",
+            "tmp/**",
+            "bazel-*",
+            "bazel-*/**",
+            "**/__pycache__/**",
+            "**/.DS_Store",
+            "**/*.log",
+        ],
+    ),
+)
+
+sh_test(
+    name = "test_skill_delivery",
+    srcs = ["//tools:unittest.sh"],
+    args = [
+        "skills/delivery/delivery-merge-queue/scripts",
+        "test_*.py",
+    ],
+    data = [":repo_files"],
+    env_inherit = ["PATH"],
+)
+
+sh_test(
+    name = "test_skill_worktree",
+    srcs = ["//tools:unittest.sh"],
+    args = [
+        "skills/worktree/worktree-guard/scripts",
+        "test_*.py",
+    ],
+    data = [":repo_files"],
+    env_inherit = ["PATH"],
+)
+
+test_suite(
+    name = "all",
+    tests = [
+        ":test_skill_delivery",
+        ":test_skill_worktree",
+        "//scripts:all",
+    ],
+)
