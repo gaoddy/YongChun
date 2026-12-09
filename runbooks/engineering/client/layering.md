@@ -24,10 +24,30 @@ agent:
 - 状态按页面或功能划分作用域，不建全局万能状态；跨页面共享的数据单独定义生命周期与刷新规则。
 - 数据源统一封装接口调用、超时、重试与缓存，页面不感知传输细节；状态映射、刷新策略与错误处理规则见[客户端方案设计](design.md#数据驱动界面)。
 
+### UI 三层架构
+
+共享 UI 分三层，依赖只向下：页面 → 业务 → 基础 → 根。
+
+| 层级 | 目录 | 职责 | 可依赖 |
+| --- | --- | --- | --- |
+| 根（令牌与基础设施） | `ui/` | 令牌、格式化、文案、导航、页面背景映射与取图 | 无 |
+| 基础 | `ui/base/` | 不认业务概念的通用控件与视觉构件 | 根、基础 |
+| 业务 | `ui/business/` | 认识卡牌、英雄、玩家、图鉴与好友等业务概念的组件 | 根、基础、业务 |
+| 页面 | `pages/<页面>/` | 页面骨架与装配，以及只服务该页的区块组件 | 根、基础、业务；只引用本页组件 |
+
+**依赖规则：**
+- `base/` 不得引用 `business/` 或页面类，`business/` 不得引用页面类
+- 共享组件不直接引用全局状态（如 `GameStore` / `Net`），路由与文案基础设施（如 `UINavigation` / `UIWording`）保留错误码路由与文案所需的全局状态读取
+- 单文件单 `class_name`
+
+**验证入口：**
+- 反向依赖检查：`tests/test_client_boundary.py::ClientLayeringTest::test_layer_dependencies`
+- 页面入口风格检查：`tests/test_client_style.py::ClientStyleTest` 的 `test_page_entries_have_no_theme_overrides` 与 `test_page_entries_build_no_display_blocks`
+
 ### 共享层与导航
 
 - 共享设计层只放可复用的令牌、图标与组件，不放业务规则；扩展方式见[UI 设计](../../product/ui/ui-design.md)。
-- 只服务一个页面的组件按页面归属放在该页面目录，不内联进页面文件；共享与页面内的划分见[组件设计](../../product/ui/components.md#组件粒度)。
+- 只服务一个页面的组件按页面归属放在该页面目录，不内联进页面文件；两个以上页面使用的组件才进入共享设计层（`ui/base/` 或 `ui/business/`）；共享与页面内的划分见[组件设计](../../product/ui/components.md#组件粒度)。
 - 导航与深链集中在路由定义，页面不硬编码跳转目标与外部链接。
 
 ## 步骤
