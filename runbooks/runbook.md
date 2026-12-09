@@ -12,7 +12,6 @@ agent:
 
 ## 前置读取
 
-- [Runbook 全局索引](index.md)
 - [文档写作](docs/docs-writing.md)
 
 ## 原则
@@ -113,7 +112,7 @@ agent:
 
 ## 索引与同步
 
-- 全局索引的登记与维护规则见根 `AGENTS.md` 的 Runbook 段，不在本文件重复。
+- [Runbook 全局索引](index.md)的登记与维护规则见根 `AGENTS.md` 的 Runbook 段，不在本文件重复。
 - `README.md` 只维护目录树与项目基线，不重复登记单个 runbook。
 - 根 `AGENTS.md` 触发表只登记「场景 → 文件」的映射，是唯一路由入口；新增场景先补 runbook 与触发行，不留无入口的流程。
 - 修改规则前全库检索引用者（runbook、`docs/`、代码与 `AGENTS.md`），同一任务同步更新；直接改原文，不保留旧版规则、兼容分支或旧做法说明。
