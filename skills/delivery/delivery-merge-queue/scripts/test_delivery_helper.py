@@ -128,7 +128,7 @@ class DeliveryHelperTests(unittest.TestCase):
     def test_plan_appends_worktree_cleanup_after_root_finish_steps(self):
         module = load_module()
         config = module.load_config(self.write_config())
-        module._find_base_worktree = lambda _root, _base_branch: pathlib.Path("/tmp/example-main")
+        module._find_base_worktree = lambda _root, _base_branch, **_kwargs: pathlib.Path("/tmp/example-main")
 
         steps = module.build_plan_steps(config, "feature/topic", None)
 
@@ -164,7 +164,7 @@ class DeliveryHelperTests(unittest.TestCase):
     def test_plan_skips_worktree_cleanup_without_root_repo_or_clean_command(self):
         module = load_module()
         config = module.load_config(self.write_config())
-        module._find_base_worktree = lambda _root, _base_branch: pathlib.Path("/tmp/example-main")
+        module._find_base_worktree = lambda _root, _base_branch, **_kwargs: pathlib.Path("/tmp/example-main")
 
         docs_steps = module.build_plan_steps(config, "feature/topic", ["docs"])
         self.assertNotIn("worktree-clean", [step.kind for step in docs_steps])

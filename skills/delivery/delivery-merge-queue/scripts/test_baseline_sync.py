@@ -221,6 +221,13 @@ class BaselineSyncTests(unittest.TestCase):
         self.assertEqual(untracked.read_text(), "keep me")
         self.assertFalse(self.verified.exists())
 
+    def test_unfinished_git_operation_stops_before_rebase(self):
+        git_dir = pathlib.Path(self.git(self.task, "rev-parse", "--absolute-git-dir"))
+        (git_dir / "MERGE_HEAD").write_text(self.git(self.base, "rev-parse", "HEAD") + "\n")
+        with self.assertRaisesRegex(RuntimeError, "Unfinished Git operation"):
+            self.run_delivery()
+        self.assertFalse(self.verified.exists())
+
     def test_rebase_does_not_rewrite_other_branches_with_update_refs_enabled(self):
         old_head = self.git(self.task, "rev-parse", "HEAD")
         self.git(self.task, "branch", "other-task")
