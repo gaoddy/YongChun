@@ -92,6 +92,16 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/worktree/worktree-guard/scripts/worktree_c
 - 钩子只覆盖 Claude Code 的工具调用，不覆盖 T3 Code 等宿主自己创建的 worktree；这类场景仍按本 runbook 由 agent 调用脚本创建。
 - 排障时临时停用只能改插件钩子配置或停用插件，不在脚本里留环境变量开关。
 
+## 日志
+
+- 创建、守卫与收尾脚本把操作记录追加到主仓库的 `.yongchun/logs/worktree.log`，JSON Lines 一行一条；在任务 worktree 内调用时仍写主仓库。
+- `create`：`branch`、`base`、`target`、`outcome`、`duration_ms`，失败时另有 `message`。
+- `guard`：`subcommand`、`decision`、`cwd`，拒绝时另有 `message`；非 worktree 命令不记录。
+- `cleanup`：`base`、`check`、`worktrees`、`branches`、`residual`、`outcome`、`exit`、`duration_ms`。
+- 仅当目标路径被 Git 忽略时写入；项目需把 `.yongchun/logs/` 加入 `.gitignore`，否则静默跳过，避免工作区变脏。
+- 写入失败或 `python3` 不可用时静默跳过，不改变脚本输出与退出码；日志不参与脚本决策。
+- 追加写入且不自动轮转，按需清理；用于分析创建耗时、守卫判定与残留分布。
+
 ## 验证
 
 - 首次回复已说明 worktree 绝对路径与分支，改动只发生在该路径内。
@@ -100,6 +110,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/worktree/worktree-guard/scripts/worktree_c
 - worktree 位于 `<repo>/.worktrees/` 下，`git status` 中没有未忽略的 worktree 目录。
 - 本仓库刷新插件后，`~/.claude/plugins/cache/<插件>/<插件>/<版本>/` 下没有 `.worktrees/`。
 - 计划目录、临时文件与测试专用文件已清理。
+- 目标路径已忽略时，创建、守卫判定与收尾结果出现在 `.yongchun/logs/worktree.log`；未忽略或不可写时没有记录，脚本输出与退出码不变。
 - 收尾清单 `worktree_cleanup.py --check` 退出码为 0，未列出任务 worktree 或已合并的任务分支。
 
 ## 相关
