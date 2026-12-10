@@ -11,7 +11,10 @@
 import argparse
 import subprocess
 import sys
+import time
 from pathlib import Path
+
+from worktree_log import append
 
 
 def git(*args, cwd=None):
@@ -61,6 +64,7 @@ def branch_list(root, base):
 
 
 def main(argv):
+    started = time.monotonic()
     parser = argparse.ArgumentParser(description="列出 worktree 与任务分支的收尾状态")
     parser.add_argument("--base", default="")
     parser.add_argument("--check", action="store_true")
@@ -115,11 +119,25 @@ def main(argv):
     if not others and not residual_branches:
         print(f"worktree 收尾: 干净（基线 {base or '无'}）")
 
-    if args.check and (residual_worktrees or residual_branches):
-        targets = [str(p) for p in residual_worktrees] + residual_branches
+    residual = len(residual_worktrees) + len(residual_branches)
+    exit_code = 0
+    if args.check and residual:
+        targets = [str(path) for path in residual_worktrees] + residual_branches
         print(f"worktree 收尾: 存在残留 {len(targets)} 项", file=sys.stderr)
-        return 1
-    return 0
+        exit_code = 1
+    append(
+        root,
+        "cleanup",
+        base=base,
+        check=args.check,
+        worktrees=len(others),
+        branches=len(branches),
+        residual=residual,
+        outcome="residual" if exit_code else "clean",
+        exit=exit_code,
+        duration_ms=round((time.monotonic() - started) * 1000),
+    )
+    return exit_code
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 运行：python3 -m unittest discover -s skills/worktree/worktree-guard/scripts
 """
 
+import json
 import os
 import shutil
 import subprocess
@@ -27,7 +28,7 @@ class WorktreeCleanupTest(unittest.TestCase):
         self.repo = self.tmp / "project"
         self.repo.mkdir()
         self.git("init", "-q", "-b", "develop")
-        self.write(".gitignore", "/.worktrees/\n")
+        self.write(".gitignore", "/.worktrees/\n/.yongchun/logs/\n")
         self.write("README.md", "test\n")
         self.git("add", ".")
         self.git("commit", "-q", "-m", "init")
@@ -59,10 +60,41 @@ class WorktreeCleanupTest(unittest.TestCase):
         self.git("worktree", "add", "-q", str(path), "-b", branch)
         return path
 
+    def read_log(self):
+        path = self.repo / ".yongchun" / "logs" / "worktree.log"
+        if not path.exists():
+            return []
+        return [
+            json.loads(line)
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+
     def test_clean_repository_passes_check(self):
         result = self.run_script("--check")
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertIn("干净", result.stdout)
+
+    def test_logs_clean_result(self):
+        self.run_script("--check")
+
+        record = self.read_log()[-1]
+        self.assertEqual(record["event"], "cleanup")
+        self.assertEqual(record["outcome"], "clean")
+        self.assertEqual(record["exit"], 0)
+        self.assertEqual(record["residual"], 0)
+        self.assertGreaterEqual(record["duration_ms"], 0)
+
+    def test_logs_residual_result(self):
+        self.create_worktree("feature/demo")
+
+        result = self.run_script("--check")
+
+        self.assertEqual(1, result.returncode)
+        record = self.read_log()[-1]
+        self.assertEqual(record["outcome"], "residual")
+        self.assertEqual(record["exit"], 1)
+        self.assertEqual(record["residual"], 1)
 
     def test_reports_worktree_and_fails_check(self):
         path = self.create_worktree("feature/demo")

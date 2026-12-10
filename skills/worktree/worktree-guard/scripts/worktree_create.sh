@@ -13,12 +13,43 @@ set -eu
 # 分支前缀白名单，与 worktree_cleanup.py 的 prefixes 保持一致。
 branch_prefixes="feature/ fix/ hotfix/ chore/ docs/ refactor/ test/ perf/ ci/ build/ release/"
 
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+log_repo=""
+start_ns=""
+if command -v python3 >/dev/null 2>&1; then
+    start_ns=$(python3 -c 'import time; print(time.time_ns())' 2>/dev/null || true)
+fi
+
+# 尽力而为：日志写入失败不影响创建结果与输出。
+log_event() {
+    [ -n "$log_repo" ] || return 0
+    command -v python3 >/dev/null 2>&1 || return 0
+    log_outcome=$1
+    log_message=${2:-}
+    end_ns=$(python3 -c 'import time; print(time.time_ns())' 2>/dev/null || true)
+    log_duration_ms=""
+    if [ -n "$start_ns" ] && [ -n "$end_ns" ]; then
+        log_duration_ms=$(( (end_ns - start_ns) / 1000000 ))
+    fi
+    set -- --repo "$log_repo" --event create \
+        --field "branch=${branch:-}" --field "base=${base:-}" \
+        --field "target=${target:-}" --field "outcome=$log_outcome"
+    if [ -n "$log_duration_ms" ]; then
+        set -- "$@" --field "duration_ms=$log_duration_ms"
+    fi
+    if [ -n "$log_message" ]; then
+        set -- "$@" --field "message=$log_message"
+    fi
+    python3 "$script_dir/worktree_log.py" "$@" >/dev/null 2>&1 || true
+}
+
 usage() {
     printf '用法: %s <branch> [base] [--root DIR]\n' "$(basename "$0")" >&2
     exit 2
 }
 
 die() {
+    log_event error "$1"
     printf '%s\n' "$1" >&2
     exit 1
 }
@@ -56,6 +87,12 @@ done
 # 1) 必须在 git 仓库内执行
 repo=$(git rev-parse --show-toplevel 2>/dev/null) || die "不在 git 仓库内执行"
 cd "$repo"
+common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)
+if [ -n "$common_dir" ]; then
+    log_repo=$(dirname "$common_dir")
+else
+    log_repo=$repo
+fi
 
 # 2) 读取队列配置（存在时）
 config=""
@@ -137,4 +174,5 @@ else
     git worktree add -b "$branch" "$target" "$base" >&2
 fi
 
+log_event ok
 printf '%s\n' "$target"

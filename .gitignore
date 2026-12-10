@@ -19,6 +19,9 @@ output/
 tmp/
 *.log
 
+# Worktree 操作日志
+/.yongchun/logs/
+
 # Bazel 输出与工作区符号链接
 bazel-*
 

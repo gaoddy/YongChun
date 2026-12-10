@@ -7,7 +7,10 @@
 
 set -eu
 
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
 deny() {
+    log_decision deny "$1"
     printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"%s"}}\n' "$1"
     exit 0
 }
@@ -34,6 +37,8 @@ tool=${fields%%"$separator"*}
 rest=${fields#*"$separator"}
 cwd=${rest%%"$separator"*}
 command=${rest#*"$separator"}
+
+[ -n "$cwd" ] || cwd="."
 
 [ "$tool" = "Bash" ] || exit 0
 [ -n "$command" ] || exit 0
@@ -75,16 +80,40 @@ while index < len(tokens):
 print(found)
 ' "$command" 2>/dev/null) || exit 0
 
+repo_root_of() {
+    common=$(git -C "$1" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || return 1
+    [ -n "$common" ] || return 1
+    dirname "$common"
+}
+
+# 尽力而为：只记录 worktree 相关命令的判定，写入失败不影响放行结果。
+log_decision() {
+    log_decision_value=$1
+    log_message=${2:-}
+    command -v python3 >/dev/null 2>&1 || return 0
+    log_repo=$(repo_root_of "$cwd" 2>/dev/null) || log_repo=""
+    [ -n "$log_repo" ] || return 0
+    set -- --repo "$log_repo" --event guard \
+        --field "subcommand=$subcommand" --field "decision=$log_decision_value" \
+        --field "cwd=$cwd"
+    if [ -n "$log_message" ]; then
+        set -- "$@" --field "message=$log_message"
+    fi
+    python3 "$script_dir/worktree_log.py" "$@" >/dev/null 2>&1 || true
+}
+
 case "$subcommand" in
     none)
         exit 0
         ;;
     list|prune)
+        log_decision allow
         exit 0
         ;;
     add)
         case "$command" in
             *worktree_create.sh*)
+                log_decision allow
                 exit 0
                 ;;
             *)
@@ -96,13 +125,6 @@ esac
 
 # remove / move / repair / lock / unlock：只允许操作 <repo>/.worktrees 下的 worktree。
 # 仓库根按目标路径所属的主仓库判定，路径不可定位时退回 cwd 所属仓库；在 worktree 内执行时同样按主仓库校验。
-[ -n "$cwd" ] || cwd="."
-
-repo_root_of() {
-    common=$(git -C "$1" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || return 1
-    [ -n "$common" ] || return 1
-    dirname "$common"
-}
 
 fallback_repo=$(repo_root_of "$cwd" 2>/dev/null) || fallback_repo=""
 
@@ -151,4 +173,5 @@ done <<EOF
 $paths
 EOF
 
+log_decision allow
 exit 0

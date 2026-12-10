@@ -44,7 +44,7 @@ class RepositoryTestCase(unittest.TestCase):
         self.repo = os.path.join(self.tmp, "project")
         os.makedirs(self.repo)
         self.git("init", "-q", "-b", "develop")
-        self.write(".gitignore", "/.worktrees/\n")
+        self.write(".gitignore", "/.worktrees/\n/.yongchun/logs/\n")
         self.write("README.md", "test\n")
         self.git("add", ".")
         self.git("commit", "-q", "-m", "init")
@@ -70,6 +70,13 @@ class RepositoryTestCase(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         output = result.stdout.strip()
         return json.loads(output) if output else None
+
+    def read_log(self):
+        path = os.path.join(self.repo, ".yongchun", "logs", "worktree.log")
+        if not os.path.exists(path):
+            return []
+        with open(path, encoding="utf-8") as handle:
+            return [json.loads(line) for line in handle if line.strip()]
 
 
 class WorktreeCreateTests(RepositoryTestCase):
@@ -172,6 +179,52 @@ class WorktreeCreateTests(RepositoryTestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(os.path.isdir(os.path.join(root, "feature-login")))
 
+    def test_logs_successful_creation(self):
+        self.create("feature/login")
+
+        records = self.read_log()
+        self.assertEqual(len(records), 1)
+        record = records[0]
+        self.assertEqual(record["event"], "create")
+        self.assertEqual(record["branch"], "feature/login")
+        self.assertEqual(record["base"], "develop")
+        self.assertEqual(record["outcome"], "ok")
+        self.assertTrue(record["target"].endswith("feature-login"))
+        self.assertGreaterEqual(int(record["duration_ms"]), 0)
+
+    def test_logs_creation_failure(self):
+        self.write("README.md", "dirty\n")
+        self.create("feature/login")
+
+        record = self.read_log()[-1]
+        self.assertEqual(record["event"], "create")
+        self.assertEqual(record["outcome"], "error")
+        self.assertIn("工作区", record["message"])
+
+    def test_log_failure_does_not_change_creation(self):
+        with open(os.path.join(self.repo, ".yongchun"), "w", encoding="utf-8") as handle:
+            handle.write("not a directory\n")
+        self.git("add", ".yongchun")
+        self.git("commit", "-q", "-m", "block log directory")
+
+        result = self.create("feature/login")
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), os.path.join(self.repo, ".worktrees", "feature-login"))
+        self.assertFalse(os.path.exists(os.path.join(self.repo, ".yongchun", "logs")))
+
+    def test_logs_go_to_main_repository_from_task_worktree(self):
+        self.create("feature/one")
+        target = os.path.join(self.repo, ".worktrees", "feature-one")
+
+        result = self.create("feature/two", "--root", os.path.join(self.repo, ".worktrees"), cwd=target)
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        records = [item for item in self.read_log() if item.get("branch") == "feature/two"]
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["event"], "create")
+        self.assertFalse(os.path.exists(os.path.join(target, ".yongchun")))
+
 
 class WorktreeGuardTests(RepositoryTestCase):
     def assert_allowed(self, command, cwd=None):
@@ -251,11 +304,24 @@ class WorktreeGuardTests(RepositoryTestCase):
             "git -C %s worktree remove %s" % (other, target), cwd=self.repo
         )
 
+    def test_logs_worktree_decisions_only(self):
+        self.assert_allowed("git status --short")
+        self.assertEqual(self.read_log(), [])
+
+        self.assert_denied("git worktree add ../x feature/login")
+        self.assert_allowed("git worktree add ../x feature/login # worktree_create.sh")
+        self.assert_allowed("git worktree list")
+
+        records = self.read_log()
+        self.assertEqual([item["subcommand"] for item in records], ["add", "add", "list"])
+        self.assertEqual([item["decision"] for item in records], ["deny", "allow", "allow"])
+
     def test_ignores_non_bash_tools(self):
         payload = json.dumps({"tool_name": "Read", "tool_input": {"file_path": "x"}, "cwd": self.repo})
         result = run([GUARD], self.repo, stdin=payload)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.strip(), "")
+        self.assertEqual(self.read_log(), [])
 
 
 if __name__ == "__main__":
