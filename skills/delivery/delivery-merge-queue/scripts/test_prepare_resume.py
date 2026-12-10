@@ -21,6 +21,7 @@ class PrepareResumeTests(unittest.TestCase):
         self.git(self.base, "init", "-b", "develop")
         self.git(self.base, "config", "user.name", "Test")
         self.git(self.base, "config", "user.email", "test@example.invalid")
+        self.commit(self.base, ".gitignore", "/.yongchun/logs/\n")
         self.commit(self.base, "shared", "initial")
         self.git(self.base, "worktree", "add", "-b", "feature/topic", str(self.task))
         self.commit(self.task, "feature", "feature")
@@ -97,6 +98,50 @@ class PrepareResumeTests(unittest.TestCase):
         self.assertEqual(self.verify_count(), "x")
         self.assertTrue(self.finished.exists())
         self.assertEqual(self.git(self.base, "rev-parse", "HEAD"), task_head)
+
+    def test_logs_queue_timing(self):
+        steps = self.module.build_plan_steps(self.config, "feature/topic", ["root"], root=self.task)
+        context = {
+            "project_root": str(self.base),
+            "branch": "feature/topic",
+            "base_branch": "develop",
+            "repos": ["root"],
+        }
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.module.run_steps(steps, log_context=context)
+
+        log_path = self.base / ".yongchun" / "logs" / "worktree.log"
+        records = [json.loads(line) for line in log_path.read_text().splitlines() if line.strip()]
+        events = [record for record in records if record["event"].startswith("merge-")]
+        self.assertEqual(
+            [record["event"] for record in events],
+            ["merge-enqueue", "merge-start", "merge-finish"],
+        )
+        self.assertEqual(events[0]["repos"], ["root"])
+        self.assertGreaterEqual(events[1]["wait_ms"], 0)
+        finish = events[2]
+        for key in ("wait_ms", "merge_ms", "total_ms"):
+            self.assertGreaterEqual(finish[key], 0)
+        self.assertEqual(finish["commit"], self.git(self.base, "rev-parse", "HEAD"))
+
+    def test_logging_failure_does_not_change_run(self):
+        with open(self.base / ".yongchun", "w", encoding="utf-8") as handle:
+            handle.write("blocked\n")
+        self.commit(self.base, ".yongchun", "blocked\n")
+        steps = self.module.build_plan_steps(self.config, "feature/topic", ["root"], root=self.task)
+        context = {
+            "project_root": str(self.base),
+            "branch": "feature/topic",
+            "base_branch": "develop",
+            "repos": ["root"],
+        }
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.module.run_steps(steps, log_context=context)
+
+        self.assertTrue(self.finished.exists())
+        self.assertFalse((self.base / ".yongchun" / "logs").exists())
 
     def test_changed_task_commit_invalidates_snapshot(self):
         self.prepare()
@@ -192,15 +237,28 @@ class PrepareResumeTests(unittest.TestCase):
             "manifest": str(manifest),
             "merged_commit": task_head,
             "released": False,
+            "queue_times": {"enqueue": 1000.0, "claim": 1005.0},
         }
         self.git(self.base, "worktree", "remove", "--force", str(self.task))
+        context = {
+            "project_root": str(self.base),
+            "branch": "feature/topic",
+            "base_branch": "develop",
+            "repos": ["root"],
+        }
 
         with contextlib.redirect_stdout(io.StringIO()):
             self.module.run_steps(steps, root=self.task, branch="feature/topic",
-                                  resume_state=resume_state)
+                                  resume_state=resume_state, log_context=context)
 
         self.assertTrue(self.finished.exists())
         self.assertEqual(json.loads(manifest.read_text())["status"], "ready")
+        log_path = self.base / ".yongchun" / "logs" / "worktree.log"
+        records = [json.loads(line) for line in log_path.read_text().splitlines() if line.strip()]
+        finish = [record for record in records if record["event"] == "merge-finish"][-1]
+        self.assertEqual(finish["wait_ms"], 5000)
+        self.assertIn("merge_ms", finish)
+        self.assertIn("total_ms", finish)
 
     def test_base_worktree_is_found_after_task_worktree_removal(self):
         config_dir = self.base / ".yongchun"

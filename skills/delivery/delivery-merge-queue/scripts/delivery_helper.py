@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import copy
 import hashlib
+import importlib.util
 import json
 import shlex
 import subprocess
@@ -775,6 +776,79 @@ def _step_signature(index: int, step: Step) -> str:
     return f"{index}:{digest}"
 
 
+_WORKTREE_LOG_MODULE: Any = None
+
+
+def _worktree_log_module() -> Any:
+    global _WORKTREE_LOG_MODULE
+    if _WORKTREE_LOG_MODULE is None:
+        path = Path(__file__).resolve().parents[3] / "worktree" / "worktree-guard" / "scripts" / "worktree_log.py"
+        spec = importlib.util.spec_from_file_location("yongchun_worktree_log", path)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"cannot load worktree logger: {path}")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _WORKTREE_LOG_MODULE = module
+    return _WORKTREE_LOG_MODULE
+
+
+def _delivery_log(context: dict[str, Any] | None, event: str, **fields: Any) -> None:
+    if not context:
+        return
+    try:
+        root = context.get("project_root")
+        if not root:
+            return
+        _worktree_log_module().append(root, event, **fields)
+    except Exception:
+        return
+
+
+def _elapsed_ms(start: float | None, end: float | None) -> int | None:
+    if start is None or end is None:
+        return None
+    return max(0, round((end - start) * 1000))
+
+
+def _log_queue_event(
+    step_kind: str,
+    context: dict[str, Any] | None,
+    queue_times: dict[str, float],
+    merged_commit: str,
+) -> None:
+    base_fields: dict[str, Any] = {}
+    if context:
+        for key in ("branch", "base_branch", "repos"):
+            if context.get(key) is not None:
+                base_fields[key] = context[key]
+    if step_kind == "queue:enqueue":
+        queue_times["enqueue"] = time.time()
+        _delivery_log(context, "merge-enqueue", outcome="ok", **base_fields)
+    elif step_kind == "queue:claim":
+        now = time.time()
+        queue_times["claim"] = now
+        fields = {"outcome": "ok", **base_fields}
+        wait_ms = _elapsed_ms(queue_times.get("enqueue"), now)
+        if wait_ms is not None:
+            fields["wait_ms"] = wait_ms
+        _delivery_log(context, "merge-start", **fields)
+    elif step_kind == "queue:release_after_merge":
+        now = time.time()
+        fields = {"outcome": "ok", **base_fields}
+        if merged_commit:
+            fields["commit"] = merged_commit
+        wait_ms = _elapsed_ms(queue_times.get("enqueue"), queue_times.get("claim"))
+        merge_ms = _elapsed_ms(queue_times.get("claim"), now)
+        total_ms = _elapsed_ms(queue_times.get("enqueue"), now)
+        if wait_ms is not None:
+            fields["wait_ms"] = wait_ms
+        if merge_ms is not None:
+            fields["merge_ms"] = merge_ms
+        if total_ms is not None:
+            fields["total_ms"] = total_ms
+        _delivery_log(context, "merge-finish", **fields)
+
+
 def build_plan_steps(config: dict[str, Any], branch: str, selected_repos: list[str] | None, root: str | Path | None = None) -> list[Step]:
     if config.get("queue", {}).get("release_after_merge"):
         return _build_split_plan(config, branch, selected_repos, root)
@@ -1252,6 +1326,7 @@ def run_steps(
     state_path: Path | None = None,
     state_meta: dict[str, Any] | None = None,
     resume_state: dict[str, Any] | None = None,
+    log_context: dict[str, Any] | None = None,
 ) -> dict[str, tuple[str, str]]:
     total = len(steps)
     cleanup_before_release = any(step.kind == "queue:release_after_merge" for step in steps)
@@ -1260,6 +1335,7 @@ def run_steps(
     merged_commit = ""
     released = False
     completed: set[str] = set()
+    queue_times: dict[str, float] = {}
 
     if resume_state is not None:
         completed = set(resume_state.get("completed", []))
@@ -1269,6 +1345,11 @@ def run_steps(
             manifest = Path(resume_state["manifest"])
         merged_commit = resume_state.get("merged_commit", "")
         released = bool(resume_state.get("released", False))
+        for key, value in (resume_state.get("queue_times") or {}).items():
+            try:
+                queue_times[key] = float(value)
+            except (TypeError, ValueError):
+                continue
         if state_meta and resume_state.get("project") != state_meta.get("project"):
             raise RuntimeError("Resume state belongs to another project; run without --resume")
         for signature in completed:
@@ -1292,6 +1373,7 @@ def run_steps(
             "manifest": str(manifest) if manifest else None,
             "merged_commit": merged_commit,
             "released": released,
+            "queue_times": queue_times,
         }
         _write_json_atomic(state_path, payload)
 
@@ -1375,6 +1457,7 @@ def run_steps(
                     job["status"] = "ready"
                     _write_handoff(manifest, job)
             print(f"    ({time.monotonic() - started:.1f}s)")
+            _log_queue_event(step.kind, log_context, queue_times, merged_commit)
             completed.add(signature)
             persist_state()
         except (subprocess.CalledProcessError, RuntimeError) as exc:
@@ -1531,12 +1614,18 @@ def main() -> None:
     artifact_base = _artifact_base(config, payload["root"])
     state_path = _run_state_path(artifact_base, args.branch)
     state_meta["repos"] = payload["repos"]
+    log_context = {
+        "project_root": str(_config_project_root(config) or artifact_base),
+        "branch": args.branch,
+        "base_branch": base_branch,
+        "repos": payload["repos"],
+    }
 
     run_steps(
         steps, dry_run=args.dry_run, failure_context_lines=failure_context_lines,
         root=payload["root"], branch=args.branch, max_parallel=max_parallel,
         initial_baselines=initial_baselines, state_path=state_path,
-        state_meta=state_meta, resume_state=resume_state,
+        state_meta=state_meta, resume_state=resume_state, log_context=log_context,
     )
 
     if not args.dry_run:
