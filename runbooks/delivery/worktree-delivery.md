@@ -109,6 +109,15 @@ agent:
 - 验证命令内部可自行并行（如测试框架的并发参数），但要计入 `execution.max_parallel` 之外的同机资源争用。
 - 每步执行后打印耗时；调整验证命令前先按耗时定位慢步骤，不凭猜测优化。
 
+## 日志
+
+- `run` 把队列时间写入 `<项目>/.yongchun/logs/worktree.log`，与 worktree 脚本共用文件、忽略规则与最佳努力写入。
+- `merge-enqueue`：入队成功，含 `branch`、`base_branch`、`repos`。
+- `merge-start`：认领成功（开始合并），含 `wait_ms`（入队到认领）。
+- `merge-finish`：释放成功（合并完成），含 `wait_ms`、`merge_ms`（认领到释放）、`total_ms` 与合并 commit。
+- `--resume` 跳过入队与认领时沿用状态中的时间，完成事件仍计算耗时。
+- 目标路径未被 Git 忽略、日志不可写或 `python3` 不可用时静默跳过，不影响合并。
+
 ## 步骤
 
 1. 读取配置，确认 `base_branch`、仓库顺序、队列命令与 `execution` 设置。
@@ -158,6 +167,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/delivery/delivery-merge-queue/scripts/deli
 - `prepare` 快照在基线与任务 HEAD 变化、配置变化或工作区不干净时不被复用，`run` 会重新同步与验证。
 - 并行阶段任一仓库失败时，本组没有仓库被合并或推进队列；批次记录不完整时整批重跑。
 - `run --resume` 跳过的步骤不再执行，状态与配置或步骤不一致时明确拒绝恢复；状态文件在成功结束后删除。
+- 成功合并时 `.yongchun/logs/worktree.log` 依次出现 `merge-enqueue`、`merge-start`、`merge-finish`，耗时为非负数，`merge-finish` 含合并 commit。
 - 验证在认领与基线同步之后执行，或由 `prepare` 提前完成并在合并前经 `baseline-check` 校验；失败即停，未验证的仓库没有合并或推送。
 - 子仓先于根仓合并，根仓提交包含最终子模块指针。
 - manifest 记录精确 commit，worker 使用独立 checkout，推送无 force。

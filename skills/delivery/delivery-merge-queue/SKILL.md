@@ -38,6 +38,7 @@ python3 scripts/delivery_helper.py run --config <配置文件> --branch <任务�
 - 先执行 `plan`，确认根目录、队列步骤与基线同步 checkout 指向正确位置，再执行 `run`。
 - `prepare` 不占队列、不合并，只做同步、验证与生成并写快照；`run` 在快照有效时跳过这些步骤，失效时重新执行。
 - `--resume` 从上一轮中断的步骤继续；状态与配置或步骤不一致时会拒绝恢复。
+- `run` 把 `merge-enqueue`、`merge-start`、`merge-finish` 写入 `.yongchun/logs/worktree.log`，记录入队、开始合并与完成的时间及耗时。
 - `--root` 始终传任务 worktree 的绝对路径。
 - 省略 `--repos` 时按分支差异、工作区状态与未跟踪文件自动检测仓库；`--repos`、`--no-auto-detect`、`--detected-only`、`--json` 用于覆盖或诊断。
 
