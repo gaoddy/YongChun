@@ -13,6 +13,9 @@
 # 交付顺序固定：验证 → 合并 base_branch → 清理任务 worktree 与任务分支 → 释放队列 →
 # 独立 worker 在合并 commit 上推送、部署与上传。不支持先部署任务分支或任务 worktree。
 #
+# 预验证不占位：prepare --config ... --branch ... --root ...
+# 合并：run；中断恢复：run ... --resume
+#
 # 预演校验：
 # python3 <插件根>/skills/delivery/delivery-merge-queue/scripts/delivery_helper.py plan \
 #   --config .yongchun/worktree-merge-queue.toml \
@@ -34,6 +37,12 @@ verify = "git worktree list --porcelain"
 merge_base = "git merge --ff-only {branch}"
 push_base = "git push origin {base_branch}"
 push_commit = "git push origin {commit}:refs/heads/{base_branch}"
+
+# 依赖组内并行：同一组内互不共享工作区的仓库并发执行同步、验证与 sdk_generate；
+# 队列推进、baseline-check 与合并始终串行。缺省不启用，单仓项目无需本段。
+[execution]
+parallel_repos = true
+max_parallel = 4
 
 # 合并队列：run 必须配置 queue.release_after_merge；仅在只做 plan 预演或改用手工交付时
 # 才可删除本段，并同步删除各 repos 中的 queue_advance_after_*。
