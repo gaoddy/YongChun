@@ -13,6 +13,7 @@ filegroup(
             ".superpowers/**",
             "docs/plan/**",
             "output/**",
+            ".yongchun/**",
             "tmp/**",
             "bazel-*",
             "bazel-*/**",
