@@ -17,7 +17,8 @@
   ],
   "skills": [
     "./skills/worktree/",
-    "./skills/delivery/"
+    "./skills/delivery/",
+    "./skills/runbooks/"
   ],
   "commands": "./codex-commands/",
   "hooks": "./hooks/hooks.json",

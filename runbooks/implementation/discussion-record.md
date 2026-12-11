@@ -1,6 +1,8 @@
 ---
 agent:
   effort: low
+skill:
+  enabled: true
 ---
 
 # Runbook：讨论记录

@@ -89,7 +89,8 @@ codex-agents/             Codex 自定义 agent（由 runbook 生成）
 templates/                配置模板：worktree 合并队列
 skills/                   双端共用的 skill，按域分目录
 ├── worktree/             worktree 创建与守卫
-└── delivery/             合并队列交付
+├── delivery/             合并队列交付
+└── runbooks/             runbook 生成的 skill 薄壳
 hooks/                    UserPromptSubmit 路由提示与 PreToolUse worktree 守卫
 scripts/                  校验脚本、测试与 Bazel target
 tools/                    Bazel run/test 的 sh 包装脚本

@@ -8,5 +8,5 @@
   "license": "MIT",
   "repository": "https://github.com/gaoddy/YongChun",
   "commands": ["./claude-commands/"],
-  "skills": ["./skills/worktree/", "./skills/delivery/"]
+  "skills": ["./skills/worktree/", "./skills/delivery/", "./skills/runbooks/"]
 }
