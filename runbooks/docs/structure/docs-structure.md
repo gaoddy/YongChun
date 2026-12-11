@@ -38,7 +38,7 @@ docs/
 │   └── <版本>.md        单个版本的更新内容
 ```
 
-- `docs/` 保存状态、记录与计划：已实现的状态 `current/`，跨版本决策 `decisions/`，跨版本需求 `requirements/`，未实现的 `versions/`，已发布版本的更新内容 `releases/`；`current/` 对应当前代码实现，不写方案与规划。任务计划、讨论草稿与中间产物等本地工作目录不放在 `docs/`，统一写在项目根 `.yongchun/`（见下文[实施计划](#实施计划-plan)与[讨论记录](../../implementation/discussion-record.md)）。协作原则在根 `AGENTS.md`，流程与操作手册在 runbook 仓库（位置见 `AGENTS.md` 声明）；三者不互相复制内容。
+- `docs/` 保存状态、记录与计划：已实现的状态 `current/`，跨版本决策 `decisions/`，跨版本需求 `requirements/`，未实现的 `versions/`，已发布版本的更新内容 `releases/`；`current/` 对应当前代码实现，不写方案与规划。任务计划、讨论草稿与中间产物等本地工作目录不放在 `docs/`，统一写在主仓库根目录的 `.yongchun/`；该目录只在根目录生成一份，所有分支与任务 worktree 共用（见下文[实施计划](#实施计划-plan)与[讨论记录](../../implementation/discussion-record.md)）。协作原则在根 `AGENTS.md`，流程与操作手册在 runbook 仓库（位置见 `AGENTS.md` 声明）；三者不互相复制内容。
 - 一级目录职责固定；新增一级目录前先确认现有目录无法承载，并在 `docs/README.md` 登记其职责。
 - `decisions/` 存放跨版本的结论与否决记录：一个决策或一个被否决的概念一个文件，写入时机与写法见[决策记录](../../version/decision-record.md)；版本内未决事项仍写版本 `open-questions.md`，确认后按该规则决定是否进入 `decisions/`。
 - `requirements/` 存放跨版本的产品需求总表与单个需求文档：`README.md` 为需求总表，一个需求一份文档，长期保留；文件形式见下文[产品需求文档](#产品需求文档-requirements)，登记、状态与同步规则见[产品需求文档](../../product/requirements-document.md)。
@@ -46,7 +46,7 @@ docs/
 - `versions/<版本>/` 的结构固定为 `README.md`、`open-questions.md`、`scope.md`（按需）、`product/`、`technical/`、`update/`、`bugfix/`，细节见[版本文档结构](version-docs-structure.md)。
 - `releases/` 记录已发布版本的更新内容，一个版本一个文件，发版时写入，形式见下文[发版记录](#发版记录-releases)。
 - `plan/` 只保存实施中的任务计划，一个计划一个目录；目录已加入 `.gitignore`，不提交，结构见下文[实施计划](#实施计划-plan)。
-- 讨论记录（进行中的草案、探讨与咨询结论）不放在 `docs/`，统一写在 `.yongchun/drafts/<主题>.md`，`.yongchun/drafts/` 已忽略、不提交；流程与文件结构见[讨论记录](../../implementation/discussion-record.md)。
+- 讨论记录（进行中的草案、探讨与咨询结论）不放在 `docs/`，统一写在主仓库根目录的 `.yongchun/drafts/<主题>.md`，所有分支共用一份，`.yongchun/drafts/` 已忽略、不提交；流程与文件结构见[讨论记录](../../implementation/discussion-record.md)。
 - 文件与目录名统一小写、kebab-case、`.md` 扩展名；名称表达主题，不用版本号、人名、日期（`versions/`、`releases/` 的版本号、`update/`、`bugfix/` 的日期目录与 `decisions/` 的编号前缀除外）或「note」「misc」这类无信息词。
 - 一个文件只写一个主题；内容跨两个业务域或篇幅超过单次阅读范围时拆分，并用子目录 `README.md` 串联。
 
@@ -85,7 +85,7 @@ docs/
 
 ## 实施计划 `plan/`
 
-- 路径：`.yongchun/plan/<分支名>/`，分支名中的 `/` 替换为 `-`；一个计划一个目录，仅在实施计划时创建。
+- 路径：主仓库根目录的 `.yongchun/plan/<分支名>/`，分支名中的 `/` 替换为 `-`；所有分支共用一份，不在任务 worktree 内创建；一个计划一个目录，仅在实施计划时创建。
 - `.yongchun/plan/` 加入 `.gitignore`，本地保留、不提交；创建、使用与删除时机见[任务计划](../../version/plan.md)。
 - 计划只管理任务执行；产品与技术结论放在 `update/`，计划中链接引用，不复制。
 
