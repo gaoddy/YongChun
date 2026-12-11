@@ -33,7 +33,7 @@ docs/versions/<版本>/
 ```
 
 - 目录结构固定；调整前先确认[版本开发](../../version/version-development.md)的流程是否需要同步。
-- 实施计划不放在版本目录内，统一写在 `docs/plan/<分支名>/`，见[文档结构](docs-structure.md#实施计划-plan)。
+- 实施计划不放在版本目录内，统一写在 `.yongchun/plan/<分支名>/`，见[文档结构](docs-structure.md#实施计划-plan)。
 - 版本内文档只描述本版本，不链接或引用后续版本；后续版本可以引用前面版本。
 - 未实现的版本定义与需求变动只写入 `docs/versions/<版本>/`；`docs/current/product/`、`docs/current/technical/` 只描述当前代码已实现的状态。
 

@@ -19,9 +19,8 @@ output/
 tmp/
 *.log
 
-# Worktree 操作日志与讨论草稿
-/.yongchun/logs/
-/.yongchun/drafts/
+# 项目本地工作目录（讨论草稿、任务计划、中间产物，不提交）
+/.yongchun/
 
 # Bazel 输出与工作区符号链接
 bazel-*
@@ -31,6 +30,3 @@ bazel-*
 
 # Python 缓存
 __pycache__/
-
-# 任务实施计划（本地，不提交）
-docs/plan/
