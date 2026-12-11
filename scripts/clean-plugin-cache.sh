@@ -3,7 +3,7 @@
 # 规则见 runbooks/delivery/version-release.md 的「本仓库插件发版」。
 #
 # 本地目录市场同步按插件根目录整目录复制，只按 .gitignore 排除 /.worktrees/，
-# 其余忽略目录（.claude/、output/、__pycache__/ 等）仍会进入缓存副本。
+# 其余忽略目录（.claude/、output/、.yongchun/、__pycache__/ 等）仍会进入缓存副本。
 set -u
 
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
@@ -22,7 +22,7 @@ if [ ! -d "$cache" ]; then
     exit 0
 fi
 
-for dir in .worktrees .claude output tmp docs/plan; do
+for dir in .worktrees .claude output .yongchun tmp docs/plan; do
     rm -rf "${cache:?}/$dir"
 done
 

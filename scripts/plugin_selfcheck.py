@@ -18,7 +18,7 @@ import os
 import sys
 from pathlib import Path
 
-FORBIDDEN_IN_CACHE = (".git", ".worktrees", ".claude", "output", "docs/plan", "__pycache__")
+FORBIDDEN_IN_CACHE = (".git", ".worktrees", ".claude", "output", ".yongchun", "docs/plan", "__pycache__")
 
 
 def load_json(path):

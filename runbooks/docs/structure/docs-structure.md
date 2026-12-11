@@ -47,7 +47,7 @@ docs/
 - `versions/<版本>/` 的结构固定为 `README.md`、`open-questions.md`、`scope.md`（按需）、`product/`、`technical/`、`update/`、`bugfix/`，细节见[版本文档结构](version-docs-structure.md)。
 - `releases/` 记录已发布版本的更新内容，一个版本一个文件，发版时写入，形式见下文[发版记录](#发版记录-releases)。
 - `plan/` 只保存实施中的任务计划，一个计划一个目录；目录已加入 `.gitignore`，不提交，结构见下文[实施计划](#实施计划-plan)。
-- 讨论记录（进行中的草案、探讨与咨询结论）不放在 `docs/`，统一写在 `output/drafts/<主题>.md`，`output/` 已忽略、不提交；流程与文件结构见[讨论记录](../../implementation/discussion-record.md)。
+- 讨论记录（进行中的草案、探讨与咨询结论）不放在 `docs/`，统一写在 `.yongchun/drafts/<主题>.md`，`.yongchun/drafts/` 已忽略、不提交；流程与文件结构见[讨论记录](../../implementation/discussion-record.md)。
 - 文件与目录名统一小写、kebab-case、`.md` 扩展名；名称表达主题，不用版本号、人名、日期（`versions/`、`releases/` 的版本号、`update/`、`bugfix/` 的日期目录与 `decisions/` 的编号前缀除外）或「note」「misc」这类无信息词。
 - 一个文件只写一个主题；内容跨两个业务域或篇幅超过单次阅读范围时拆分，并用子目录 `README.md` 串联。
 
@@ -107,7 +107,7 @@ docs/
 - 状态标注：`docs/current/product/`、`docs/current/technical/` 文档标注「已实现」；版本 `product/`、`technical/` 标注「方案未实施」；`update/` 内文件按[需求变动](../../version/requirement-change.md)的状态规则；`docs/requirements/README.md` 作为需求总表，按[产品需求文档](../../product/requirements-document.md)标注状态与实现版本；其余 `README.md` 索引不标状态。
 - 章节顺序：先总览后细节；规则用列表，字段与对照用表格，操作步骤用编号列表，命令与输出用代码块并标注语言。
 - 相关文档：文末用相对链接列出上游规则、下游文档与索引；链接到具体文件，不复述对方内容。
-- 不写决策过程、备选方案、历史版本与聊天结论；结论直接写进承载它的文档，满足[决策记录](../../version/decision-record.md)门槛的写在 `decisions/`。`output/drafts/` 讨论记录可保留待确认项与否决原因，随收尾删除。
+- 不写决策过程、备选方案、历史版本与聊天结论；结论直接写进承载它的文档，满足[决策记录](../../version/decision-record.md)门槛的写在 `decisions/`。`.yongchun/drafts/` 讨论记录可保留待确认项与否决原因，随收尾删除。
 - 不内嵌大段代码，指向源码路径；必要的片段只保留能说明问题的最小部分。数据结构文档除外，按下文「数据结构文档」整段同步定义代码。
 
 ## 数据结构文档
@@ -162,5 +162,5 @@ docs/
 - 数据结构与数据库表一个文件一个结构，含原始定义代码与 `keypath` 字段表。
 - `decisions/` 一个决策或一个概念一个文件，编号连续、无同一概念的重复记录；写入门槛与理由写法符合[决策记录](../../version/decision-record.md)。
 - 索引与入链完整，无死链与孤儿文档。
-- `docs/` 内没有讨论记录；`output/drafts/` 讨论收尾后已删除并回写正式文档。
+- `docs/` 内没有讨论记录；`.yongchun/drafts/` 讨论收尾后已删除并回写正式文档。
 - 正式文档内容为结论，无决策过程、备选方案与历史记录。

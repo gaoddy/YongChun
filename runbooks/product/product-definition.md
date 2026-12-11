@@ -22,7 +22,7 @@ agent:
 | 版本产品基线 | `docs/versions/<版本>/product/` | 目标形态，标注「方案未实施」 |
 | 需求变动 | `docs/versions/<版本>/update/<需求>/product.md` | 首行标注「待确认」或「已确认」 |
 | 需求总表与需求文档 | `docs/requirements/` | 按[产品需求文档](requirements-document.md)标注状态与实现版本 |
-| 需求澄清讨论记录 | `output/drafts/<需求-slug>.md` | 按[讨论记录](../implementation/discussion-record.md)标注状态，确认后回写 `update/` 并删除，不提交 |
+| 需求澄清讨论记录 | `.yongchun/drafts/<需求-slug>.md` | 按[讨论记录](../implementation/discussion-record.md)标注状态，确认后回写 `update/` 并删除，不提交 |
 | 范围与排除项 | `docs/versions/<版本>/scope.md`（按需） | 与版本基线同步 |
 | 已实现状态 | `docs/current/product/` | 代码落地的同一任务内写入，标注「已实现」 |
 | 未确认事项 | `docs/versions/<版本>/open-questions.md` | 确认后移出，结论写入对应产品文档 |
@@ -93,7 +93,7 @@ agent:
 - 完备性审查已逐项执行且无缺口；依赖技术事实的缺口已转入版本 `open-questions.md` 并转可行性调研。
 - 审查通过前未标「已确认」、未写 `technical.md`、未开始实施。
 - 状态标注与内容一致，受影响的产品文档已列出或在同一任务内更新。
-- 需求澄清讨论记录位于 `output/drafts/`，未提交；确认后已回写 `update/` 并删除。
+- 需求澄清讨论记录位于 `.yongchun/drafts/`，未提交；确认后已回写 `update/` 并删除。
 
 ## 相关
 
