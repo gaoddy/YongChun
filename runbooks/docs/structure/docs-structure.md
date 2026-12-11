@@ -36,10 +36,9 @@ docs/
 ├── releases/            已发布版本的更新内容
 │   ├── README.md        发版记录索引
 │   └── <版本>.md        单个版本的更新内容
-└── plan/                实施计划，每个计划一个目录（本地，不提交）
 ```
 
-- `docs/` 保存状态、记录与计划：已实现的状态 `current/`，跨版本决策 `decisions/`，跨版本需求 `requirements/`，未实现的 `versions/`，已发布版本的更新内容 `releases/`，实施中的 `plan/`；`current/` 对应当前代码实现，不写方案与规划。协作原则在根 `AGENTS.md`，流程与操作手册在 runbook 仓库（位置见 `AGENTS.md` 声明）；三者不互相复制内容。
+- `docs/` 保存状态、记录与计划：已实现的状态 `current/`，跨版本决策 `decisions/`，跨版本需求 `requirements/`，未实现的 `versions/`，已发布版本的更新内容 `releases/`；`current/` 对应当前代码实现，不写方案与规划。任务计划、讨论草稿与中间产物等本地工作目录不放在 `docs/`，统一写在项目根 `.yongchun/`（见下文[实施计划](#实施计划-plan)与[讨论记录](../../implementation/discussion-record.md)）。协作原则在根 `AGENTS.md`，流程与操作手册在 runbook 仓库（位置见 `AGENTS.md` 声明）；三者不互相复制内容。
 - 一级目录职责固定；新增一级目录前先确认现有目录无法承载，并在 `docs/README.md` 登记其职责。
 - `decisions/` 存放跨版本的结论与否决记录：一个决策或一个被否决的概念一个文件，写入时机与写法见[决策记录](../../version/decision-record.md)；版本内未决事项仍写版本 `open-questions.md`，确认后按该规则决定是否进入 `decisions/`。
 - `requirements/` 存放跨版本的产品需求总表与单个需求文档：`README.md` 为需求总表，一个需求一份文档，长期保留；文件形式见下文[产品需求文档](#产品需求文档-requirements)，登记、状态与同步规则见[产品需求文档](../../product/requirements-document.md)。
@@ -86,8 +85,8 @@ docs/
 
 ## 实施计划 `plan/`
 
-- 路径：`docs/plan/<分支名>/`，分支名中的 `/` 替换为 `-`；一个计划一个目录，仅在实施计划时创建。
-- `docs/plan/` 加入 `.gitignore`，本地保留、不提交；创建、使用与删除时机见[任务计划](../../version/plan.md)。
+- 路径：`.yongchun/plan/<分支名>/`，分支名中的 `/` 替换为 `-`；一个计划一个目录，仅在实施计划时创建。
+- `.yongchun/plan/` 加入 `.gitignore`，本地保留、不提交；创建、使用与删除时机见[任务计划](../../version/plan.md)。
 - 计划只管理任务执行；产品与技术结论放在 `update/`，计划中链接引用，不复制。
 
 | 路径 | 职责 |

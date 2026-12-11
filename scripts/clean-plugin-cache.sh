@@ -22,7 +22,7 @@ if [ ! -d "$cache" ]; then
     exit 0
 fi
 
-for dir in .worktrees .claude output .yongchun tmp docs/plan; do
+for dir in .worktrees .claude output .yongchun tmp; do
     rm -rf "${cache:?}/$dir"
 done
 

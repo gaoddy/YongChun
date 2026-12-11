@@ -11,7 +11,6 @@ filegroup(
             ".git/**",
             ".worktrees/**",
             ".superpowers/**",
-            "docs/plan/**",
             "output/**",
             ".yongchun/**",
             "tmp/**",
