@@ -114,6 +114,19 @@ class PluginSelfcheckTest(unittest.TestCase):
         self.assertEqual(1, result.returncode)
         self.assertIn("命令文件与源码不一致", result.stdout)
 
+    def test_reports_missing_bin_in_cache(self):
+        write(self.source / "bin/yongchun-demo", "#!/bin/sh\n")
+        (self.source / "bin/yongchun-demo").chmod(0o755)
+        result = self.run_script()
+        self.assertEqual(1, result.returncode)
+        self.assertIn("缺少 bin/yongchun-demo", result.stdout)
+
+    def test_reports_non_executable_bin(self):
+        write(self.source / "bin/yongchun-demo", "#!/bin/sh\n")
+        result = self.run_script()
+        self.assertEqual(1, result.returncode)
+        self.assertIn("bin/yongchun-demo 不可执行", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

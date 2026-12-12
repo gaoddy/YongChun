@@ -7,6 +7,7 @@
 - 双端清单声明的版本一致，声明的技能组目录存在且各含 SKILL.md；
 - `skills/` 下每个分组目录都在清单中声明；
 - 命令目录存在且至少有一个命令文件；
+- `bin/` 入口存在且可执行；
 - 已安装缓存版本目录与清单版本一致，必需文件存在，不含运行时目录。
 
 退出码 0 表示通过，1 表示发现问题。规则见 runbooks/delivery/version-release.md。
@@ -91,6 +92,12 @@ def check_source(root):
     hooks = codex.get("hooks")
     if hooks and not (root / hooks).is_file():
         problems.append(f"钩子文件不存在: {hooks}")
+
+    bin_dir = root / "bin"
+    if bin_dir.is_dir():
+        for entry in sorted(bin_dir.iterdir()):
+            if entry.is_file() and not os.access(entry, os.X_OK):
+                problems.append(f"bin/{entry.name} 不可执行")
     return problems
 
 
@@ -117,6 +124,17 @@ def check_cache(cache, root, claude, codex):
         cached = skill_dirs(cache, entry)
         if len(cached) != len(skill_dirs(root, entry)):
             problems.append(f"{cache}: 技能组不完整 {entry}")
+
+    source_bin = root / "bin"
+    if source_bin.is_dir():
+        for entry in sorted(source_bin.iterdir()):
+            if not entry.is_file():
+                continue
+            cached = cache / "bin" / entry.name
+            if not cached.is_file():
+                problems.append(f"{cache}: 缺少 bin/{entry.name}")
+            elif not os.access(cached, os.X_OK):
+                problems.append(f"{cache}: bin/{entry.name} 不可执行")
 
     for label, value in (("claude", claude.get("commands")), ("codex", codex.get("commands"))):
         if len(command_files(cache, value)) != len(command_files(root, value)):

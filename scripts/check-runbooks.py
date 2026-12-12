@@ -64,6 +64,13 @@ def headings(text):
     return {slug(h) for h in re.findall(r"^#{1,6}\s+(.*)$", text, re.M)}
 
 
+def shell_blocks(text):
+    """产出 Markdown 中 bash/sh/shell/zsh/console 代码块的内容。"""
+    pattern = r"^```(?:bash|sh|shell|zsh|console)[ \t]*\n(.*?)^```"
+    for m in re.finditer(pattern, text, re.S | re.M):
+        yield m.group(1)
+
+
 def section(text, name):
     m = re.search(r"^## %s\n(.*?)(?=^## |\Z)" % re.escape(name), text, re.S | re.M)
     return m.group(1) if m else None
@@ -119,6 +126,24 @@ def main():
         for m in re.findall(r"\(([^)#]*runbooks/[^)#]+\.md)(?:#[^)]*)?\)", read(agents)):
             if not os.path.exists(os.path.join(root, m)):
                 bad("触发表", "AGENTS.md", "路径不存在: %s" % m)
+
+    # 插件命令：Bash 块不得依赖宿主变量，yongchun-* 必须有 bin/ 入口
+    shell_targets = list(runbooks)
+    for dp, _, fs in os.walk(os.path.join(root, "skills")):
+        for f in sorted(fs):
+            if f.endswith(".md"):
+                shell_targets.append(os.path.join(dp, f))
+    for p in shell_targets:
+        for body in shell_blocks(read(p)):
+            if "CLAUDE_PLUGIN_ROOT" in body:
+                bad("插件命令", rel(root, p),
+                    "Bash 块不能用 ${CLAUDE_PLUGIN_ROOT}，改用 bin/ 的 yongchun-* 命令")
+            for name in sorted(set(re.findall(r"(?<![\w-])(yongchun-[a-z0-9-]+)", body))):
+                wrapper = os.path.join(root, "bin", name)
+                if not os.path.isfile(wrapper):
+                    bad("插件命令", rel(root, p), "bin/%s 不存在" % name)
+                elif not os.access(wrapper, os.X_OK):
+                    bad("插件命令", rel(root, p), "bin/%s 不可执行" % name)
 
     # 相对链接与锚点
     for p in all_md:

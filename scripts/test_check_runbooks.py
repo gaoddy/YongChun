@@ -148,6 +148,31 @@ class CheckRunbooksTest(unittest.TestCase):
         code, out = run(make_repo())
         self.assertEqual(code, 0, out)
 
+    def _with_step_block(self, block):
+        text = BASE["runbooks/a.md"].replace(
+            "1. 步骤。", "1. 步骤。\n\n```bash\n%s\n```" % block)
+        return make_repo({"runbooks/a.md": text})
+
+    def test_shell_block_with_plugin_root_fails(self):
+        code, out = run(self._with_step_block('"${CLAUDE_PLUGIN_ROOT}/x.sh"'))
+        self.assertEqual(code, 1, out)
+        self.assertIn("[插件命令]", out)
+
+    def test_shell_block_with_missing_bin_fails(self):
+        code, out = run(self._with_step_block("yongchun-missing --check"))
+        self.assertEqual(code, 1, out)
+        self.assertIn("bin/yongchun-missing 不存在", out)
+
+    def test_shell_block_with_bin_passes(self):
+        root = self._with_step_block("yongchun-ok --check")
+        os.makedirs(os.path.join(root, "bin"))
+        path = os.path.join(root, "bin", "yongchun-ok")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("#!/bin/sh\n")
+        os.chmod(path, 0o755)
+        code, out = run(root)
+        self.assertEqual(code, 0, out)
+
     def test_unindexed_file_fails(self):
         code, out = run(make_repo(extra={"runbooks/c.md": BASE["runbooks/b.md"].replace("B", "C")}))
         self.assertEqual(code, 1, out)
