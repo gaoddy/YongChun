@@ -57,12 +57,13 @@ agent:
 
 | 内容特征 | 结论 | 例子 |
 | --- | --- | --- |
-| 含脚本、钩子或固定命令序列，产出可执行结果 | 必须 skill 化 | `bugfix`、`new-api`、`version-release` |
+| 含脚本、钩子或固定命令序列，产出可执行结果 | 必须 skill 化 | `bugfix`、`new-api`、`version-release`、`bazel.md` |
 | 无可执行脚本，但需要在用户未点名时由模型自动发现并进入固定流程 | 可 skill 化，按迁移批次决定 | `plan`、`requirement-change`、`ui-design` |
 | 已由手写 skill 承载 | 不重复生成薄壳 | `worktree.md` → `worktree-guard`；`worktree-delivery.md` → `delivery-merge-queue` |
-| 只约束写作与表述、只解释概念或只做约定 | 保持 runbook，不建 skill | `docs-writing`、`explanation`、`bazel.md`、`terminal-execution.md` |
+| 只约束写作与表述、只解释概念或只做约定 | 保持 runbook，不建 skill | `docs-writing`、`explanation`、`terminal-execution.md` |
 | 维护文档、索引与目录说明 | 不参与 | `runbook.md`、`runbook-agent-skill-mapping.md`、`index.md`、`README.md` |
 
+- 判定看是否有专属执行流程：同一条约定对所有任务都适用、没有独立步骤与产物时（如 `terminal-execution.md`），不因其含命令写法而生成 skill；含固定命令序列并产出可执行结果的（如 `bazel.md`）按必须 skill 化处理。
 - 判定为必须或可选 skill 的 runbook，在 `agent.effort` 之后加 `skill.enabled: true`；未标记视为未迁移或不适用。
 - 已有手写 skill 承载的 runbook 不重复生成、也不标记；生成器不提供额外排除逻辑，靠未标记控制。
 - 标记是唯一事实源：不维护 skill 清单、不在命令或索引中重复登记。
