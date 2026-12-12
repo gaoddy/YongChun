@@ -19,13 +19,13 @@ agent:
 
 | 产物 | 位置 | 状态 |
 | --- | --- | --- |
-| 版本产品基线 | `docs/versions/<版本>/product/` | 目标形态，标注「方案未实施」 |
-| 需求变动 | `docs/versions/<版本>/update/<需求>/product.md` | 首行标注「待确认」或「已确认」 |
+| 版本产品基线 | `.yongchun/versions/<版本>/product/` | 目标形态，标注「方案未实施」 |
+| 需求变动 | `.yongchun/versions/<版本>/update/<需求>/product.md` | 首行标注「待确认」或「已确认」 |
 | 需求总表与需求文档 | `docs/requirements/` | 按[产品需求文档](requirements-document.md)标注状态与实现版本 |
 | 需求澄清讨论记录 | `.yongchun/drafts/<需求-slug>.md` | 按[讨论记录](../implementation/discussion-record.md)标注状态，确认后回写 `update/` 并删除，不提交 |
-| 范围与排除项 | `docs/versions/<版本>/scope.md`（按需） | 与版本基线同步 |
+| 范围与排除项 | `.yongchun/versions/<版本>/scope.md`（按需） | 与版本基线同步 |
 | 已实现状态 | `docs/current/product/` | 代码落地的同一任务内写入，标注「已实现」 |
-| 未确认事项 | `docs/versions/<版本>/open-questions.md` | 确认后移出，结论写入对应产品文档 |
+| 未确认事项 | `.yongchun/versions/<版本>/open-questions.md` | 确认后移出，结论写入对应产品文档 |
 
 ## 产品定义要素
 

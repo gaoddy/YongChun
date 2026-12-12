@@ -22,7 +22,7 @@ agent:
 | --- | --- | --- |
 | 需求总表 | `docs/requirements/README.md` | 全部产品需求一行一条，兼作目录索引 |
 | 需求文档 | `docs/requirements/<slug>.md` | 一个需求一份，跨版本保留 |
-| 版本技术方案 | `docs/versions/<版本>/update/<需求>/technical.md` | 按[需求变动](../version/requirement-change.md)维护 |
+| 版本技术方案 | `.yongchun/versions/<版本>/update/<需求>/technical.md` | 按[需求变动](../version/requirement-change.md)维护 |
 | 已实现状态 | `docs/current/product/` | 实现完成后回写 |
 
 - slug 与版本 `update/<需求>/` 同一规则，建立后不改名。

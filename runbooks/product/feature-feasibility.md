@@ -16,7 +16,7 @@ agent:
 
 ## 输入
 
-- 已确认的产品需求：`.yongchun/drafts/<需求-slug>.md`（尚未进入需求变动时）、`docs/versions/<版本>/update/<需求>/product.md` 或版本 `product/` 基线。
+- 已确认的产品需求：`.yongchun/drafts/<需求-slug>.md`（尚未进入需求变动时）、`.yongchun/versions/<版本>/update/<需求>/product.md` 或版本 `product/` 基线。
 - 现有实现：相关页面、接口、数据结构、依赖与共享层。
 
 ## 调研维度
@@ -48,7 +48,7 @@ agent:
 
 | 结论 | 落点 |
 | --- | --- |
-| 产品需求的条件或调整 | 写回 `.yongchun/drafts/<需求-slug>.md`（尚未进入需求变动时）或 `docs/versions/<版本>/update/<需求>/product.md`，按[需求变动](../version/requirement-change.md) |
+| 产品需求的条件或调整 | 写回 `.yongchun/drafts/<需求-slug>.md`（尚未进入需求变动时）或 `.yongchun/versions/<版本>/update/<需求>/product.md`，按[需求变动](../version/requirement-change.md) |
 | 可行性约束与冲突处理 | 产品确认后写入 `technical.md`，不提前写技术方案 |
 | 无法确认的事项 | 版本 `open-questions.md`，写明问题、影响范围与待确认方 |
 | 技术不可行且逆转成本高的需求 | `docs/decisions/rejected/` 记录否决结论与实质理由，按[决策记录](../version/decision-record.md) |

@@ -30,29 +30,28 @@ docs/
 │   └── README.md        决策记录索引
 ├── requirements/        全部产品需求汇总与单个需求文档（跨版本）
 │   └── README.md        需求总表
-├── versions/            按版本计划
-│   ├── README.md        版本总览
-│   └── <版本>/          版本目录，结构见版本开发
 ├── releases/            已发布版本的更新内容
 │   ├── README.md        发版记录索引
 │   └── <版本>.md        单个版本的更新内容
 ```
 
-- `docs/` 保存状态、记录与计划：已实现的状态 `current/`，跨版本决策 `decisions/`，跨版本需求 `requirements/`，未实现的 `versions/`，已发布版本的更新内容 `releases/`；`current/` 对应当前代码实现，不写方案与规划。任务计划、讨论草稿与中间产物等本地工作目录不放在 `docs/`，统一写在主仓库根目录的 `.yongchun/`；该目录只在根目录生成一份，所有分支与任务 worktree 共用（见下文[实施计划](#实施计划-plan)与[讨论记录](../../implementation/discussion-record.md)）。协作原则在根 `AGENTS.md`，流程与操作手册在 runbook 仓库（位置见 `AGENTS.md` 声明）；三者不互相复制内容。
+- `docs/` 保存状态、记录与已发布内容：已实现的状态 `current/`，跨版本决策 `decisions/`，跨版本需求 `requirements/`，已发布版本的更新内容 `releases/`；`current/` 对应当前代码实现，不写方案与规划。
+- 未实现的版本内容、任务计划、讨论草稿与中间产物等本地工作目录不放在 `docs/`，统一写在主仓库根目录的 `.yongchun/`：版本内容在 `.yongchun/versions/`，任务计划在 `.yongchun/plan/`，讨论草稿在 `.yongchun/drafts/`；该目录只在根目录生成一份，所有分支与任务 worktree 共用，整体已忽略、不提交（见下文[版本文档结构](#版本文档结构)、[实施计划](#实施计划-plan)与[讨论记录](../../implementation/discussion-record.md)）。
+- 协作原则在根 `AGENTS.md`，流程与操作手册在 runbook 仓库（位置见 `AGENTS.md` 声明）；三者不互相复制内容。
 - 一级目录职责固定；新增一级目录前先确认现有目录无法承载，并在 `docs/README.md` 登记其职责。
 - `decisions/` 存放跨版本的结论与否决记录：一个决策或一个被否决的概念一个文件，写入时机与写法见[决策记录](../../version/decision-record.md)；版本内未决事项仍写版本 `open-questions.md`，确认后按该规则决定是否进入 `decisions/`。
 - `requirements/` 存放跨版本的产品需求总表与单个需求文档：`README.md` 为需求总表，一个需求一份文档，长期保留；文件形式见下文[产品需求文档](#产品需求文档-requirements)，登记、状态与同步规则见[产品需求文档](../../product/requirements-document.md)。
 - `current/product/`、`current/technical/` 按模块或业务域建子目录，不在根目录堆积文件；每个子目录必须有 `README.md` 说明范围并索引其中的文件。
-- `versions/<版本>/` 的结构固定为 `README.md`、`open-questions.md`、`scope.md`（按需）、`product/`、`technical/`、`update/`、`bugfix/`，细节见[版本文档结构](version-docs-structure.md)。
+- `.yongchun/versions/<版本>/` 的结构固定为 `README.md`、`open-questions.md`、`scope.md`（按需）、`product/`、`technical/`、`update/`、`bugfix/`，细节见[版本文档结构](version-docs-structure.md)。
 - `releases/` 记录已发布版本的更新内容，一个版本一个文件，发版时写入，形式见下文[发版记录](#发版记录-releases)。
-- `plan/` 只保存实施中的任务计划，一个计划一个目录；目录已加入 `.gitignore`，不提交，结构见下文[实施计划](#实施计划-plan)。
+- `.yongchun/plan/` 只保存实施中的任务计划，一个计划一个目录，已忽略、不提交，结构见下文[实施计划](#实施计划-plan)。
 - 讨论记录（进行中的草案、探讨与咨询结论）不放在 `docs/`，统一写在主仓库根目录的 `.yongchun/drafts/<主题>.md`，所有分支共用一份，`.yongchun/drafts/` 已忽略、不提交；流程与文件结构见[讨论记录](../../implementation/discussion-record.md)。
-- 文件与目录名统一小写、kebab-case、`.md` 扩展名；名称表达主题，不用版本号、人名、日期（`versions/`、`releases/` 的版本号、`update/`、`bugfix/` 的日期目录与 `decisions/` 的编号前缀除外）或「note」「misc」这类无信息词。
+- 文件与目录名统一小写、kebab-case、`.md` 扩展名；名称表达主题，不用版本号、人名、日期（`.yongchun/versions/` 与 `releases/` 的版本号、`update/`、`bugfix/` 的日期目录与 `decisions/` 的编号前缀除外）或「note」「misc」这类无信息词。
 - 一个文件只写一个主题；内容跨两个业务域或篇幅超过单次阅读范围时拆分，并用子目录 `README.md` 串联。
 
 ## 发版记录 `releases/`
 
-- 路径：`docs/releases/<版本>.md`，一个已发布版本一个文件；版本号与 `docs/versions/<版本>/`、tag 及已发布产物一致。
+- 路径：`docs/releases/<版本>.md`，一个已发布版本一个文件；版本号与 `.yongchun/versions/<版本>/`、tag 及已发布产物一致。
 - 只在发版时创建：内容随发版提交进入 `main`，与 tag 指向同一次发布；未发布的版本不建文件。
 - 文件固定包含：
 
@@ -139,7 +138,7 @@ docs/
 
 ## 版本文档结构
 
-- `versions/<版本>/` 以 `README.md` 与 `open-questions.md` 为必需文件，其余按[版本开发](../../version/version-development.md)创建。
+- `.yongchun/versions/<版本>/` 以 `README.md` 与 `open-questions.md` 为必需文件，其余按[版本开发](../../version/version-development.md)创建。
 - `update/<YYYY-MM-DD>-<slug>/` 与 `bugfix/<YYYY-MM-DD>-<slug>/` 的日期取建立当天，slug 规则见[需求变动](../../version/requirement-change.md)。
 - 版本内文档只描述本版本，不链接后续版本；后续版本可以引用前面版本。
 - 版本完成后删除版本内的 `product/`、`technical/` 基线，保留 `README.md` 与 `open-questions.md` 作为版本记录。

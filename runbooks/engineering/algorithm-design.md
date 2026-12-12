@@ -53,7 +53,7 @@ agent:
 ### 记录与落点
 
 - 讨论过程按[讨论记录](../implementation/discussion-record.md)写入 `.yongchun/drafts/<主题>.md`，每轮先读文件再继续。
-- 结论稳定后写入承载文档：版本开发中写入 `docs/versions/<版本>/technical/` 的技术方案，已实现的写入 `docs/current/technical/<模块>/`；位置规则见[版本文档结构](../docs/structure/version-docs-structure.md)与[文档结构](../docs/structure/docs-structure.md)。
+- 结论稳定后写入承载文档：版本开发中写入 `.yongchun/versions/<版本>/technical/` 的技术方案，已实现的写入 `docs/current/technical/<模块>/`；位置规则见[版本文档结构](../docs/structure/version-docs-structure.md)与[文档结构](../docs/structure/docs-structure.md)。
 - 承载文档包含：问题陈述、对照表、规模假设、选定算法、复杂度、正确性依据、边界样例与否决方案的一句话原因；不写讨论过程。
 
 ### 实现验证

@@ -17,7 +17,7 @@ agent:
 ## 版本目录
 
 ```text
-docs/versions/<版本>/
+.yongchun/versions/<版本>/
 ├── README.md              版本概览、能力清单与导航
 ├── open-questions.md      本版本全部未确认事项（必须存在）
 ├── scope.md               范围与排除项（按需）
@@ -32,10 +32,11 @@ docs/versions/<版本>/
 │       └── bugfix.md      现象、根因、影响范围、修复方案与验证方式
 ```
 
+- 版本目录位于项目根 `.yongchun/versions/`，随 `.yongchun/` 整体忽略、不提交，所有分支与任务 worktree 共用一份；进入仓库的长期记录是 `docs/releases/<版本>.md` 与 `docs/current/`。
 - 目录结构固定；调整前先确认[版本开发](../../version/version-development.md)的流程是否需要同步。
 - 实施计划不放在版本目录内，统一写在 `.yongchun/plan/<分支名>/`，见[文档结构](docs-structure.md#实施计划-plan)。
 - 版本内文档只描述本版本，不链接或引用后续版本；后续版本可以引用前面版本。
-- 未实现的版本定义与需求变动只写入 `docs/versions/<版本>/`；`docs/current/product/`、`docs/current/technical/` 只描述当前代码已实现的状态。
+- 未实现的版本定义与需求变动只写入 `.yongchun/versions/<版本>/`；`docs/current/product/`、`docs/current/technical/` 只描述当前代码已实现的状态。
 
 ## 文件清单
 
@@ -101,7 +102,7 @@ docs/versions/<版本>/
 
 - 确认 `docs/current/product/`、`docs/current/technical/` 已覆盖本版本基线，且 `update/`、`bugfix/` 为空。
 - 删除版本内的 `product/`、`technical/` 基线。
-- 保留 `README.md` 与 `open-questions.md` 作为版本记录，并在 `docs/versions/README.md` 更新版本状态。
+- 保留 `README.md` 与 `open-questions.md` 作为版本记录，并在 `.yongchun/versions/README.md` 更新版本状态；版本记录随 `.yongchun/` 本地保留、不提交，对外发布内容写入 `docs/releases/<版本>.md`。
 - 版本目录结构与索引同步更新，规则见[文档结构](docs-structure.md)。
 
 ## 步骤

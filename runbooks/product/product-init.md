@@ -21,7 +21,7 @@ agent:
 
 - 按「引导流程」逐轮提问：一轮只问一组，得到回答后再问下一轮；不一次抛出全部问题。
 - 回答决定后续轮次：不需要服务端就不问用户规模，不需要客户端就不问平台与包名。
-- 用户没有回答、答不出或尚未决定的项，不自行假设、不填默认值、不跳过；未建立 `docs/` 骨架时写入草稿中的未定项，已建立时写入项目 `docs/versions/0.0.1/open-questions.md`，并在下一轮说明该项待定。
+- 用户没有回答、答不出或尚未决定的项，不自行假设、不填默认值、不跳过；未建立 `docs/` 骨架时写入草稿中的未定项，已建立时写入项目 `.yongchun/versions/0.0.1/open-questions.md`，并在下一轮说明该项待定。
 - 用户说出「我要做一个……」或描述新产品时直接进入第 1 轮，不再确认是否走本流程。
 - 用户一次性给出多项答案时按轮次顺序核对并补齐缺项，不重复提问已明确的内容。
 - 未建立 `docs/` 骨架时，产品数据先写入 `.yongchun/drafts/product-init.md`，不直接写 `AGENTS.md`、版本 `README.md`、版本 `product/` 与 `open-questions.md`；`docs/` 骨架已建立时直接写入对应文档。
@@ -68,7 +68,7 @@ agent:
 
 ## 步骤
 
-1. 读取项目 `AGENTS.md`、`docs/versions/0.0.1/` 与 `.yongchun/drafts/product-init.md`（存在时），确认已有产品数据，已确定的不再询问。
+1. 读取项目 `AGENTS.md`、`.yongchun/versions/0.0.1/` 与 `.yongchun/drafts/product-init.md`（存在时），确认已有产品数据，已确定的不再询问。
 2. 按「引导流程」从第一个未确定的轮次开始逐轮提问并记录回答。
 3. 每轮回答后立即按骨架是否存在分支写入：未建立 `docs/` 骨架时写入 `.yongchun/drafts/product-init.md`；已建立时写入项目 `AGENTS.md` 项目事实、首个版本 `README.md`、版本 `product/` 或 `open-questions.md`。
 4. 全部轮次结束（或剩余项已记入产品数据草稿或版本 `open-questions.md`）后，向用户回读产品数据汇总，确认无误。

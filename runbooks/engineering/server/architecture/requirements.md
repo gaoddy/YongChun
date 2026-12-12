@@ -37,7 +37,7 @@ agent:
 
 ## 输出与选择
 
-- 方案写入 `docs/versions/<版本>/technical/architecture-options.md`，首行标注「待选择」，按[版本文档结构](../../../docs/structure/version-docs-structure.md)放置；新项目写入首个版本目录。
+- 方案写入 `.yongchun/versions/<版本>/technical/architecture-options.md`，首行标注「待选择」，按[版本文档结构](../../../docs/structure/version-docs-structure.md)放置；新项目写入首个版本目录。
 - 先给对比表列出关键差异（技术形态、容量上限、扩展方式、复杂度、成本、适用前提），再逐个方案展开；只写给选择必需的信息，不写完整实施方案。
 - 标明推荐方案与理由；用户选定后按[服务端方案实现](../implementation.md)把选定方案细化为技术方案，其余方案删除，选定结论并入版本技术基线。
 - 用户提出修改或新方向时，按新输入重新生成三种方案，不把旧方案作为备选保留。

@@ -22,7 +22,7 @@ agent:
 | 开发中 | 至少一项需求进入实施 | 产品与技术方案已确认，计划已拆分 |
 | 已完成 | 版本内容全部实现并回写 | `update/`、`bugfix/` 为空，基线已迁移 |
 
-- 状态记录在版本 `README.md` 与 `docs/versions/README.md`，只前移，不回退。
+- 状态记录在版本 `README.md` 与 `.yongchun/versions/README.md`，只前移，不回退。
 
 ## 阶段流程
 
@@ -72,7 +72,7 @@ agent:
 
 - 确认顺序不可跳过：产品确认（含完备性审查）→ 技术确认 → 任务拆分；前一阶段未确认不进入下一步。四阶段划分见[验收标准与映射](../implementation/acceptance.md)。
 - 版本内只描述本版本，不引用后续版本。
-- 未实现内容只写 `docs/versions/`，已实现状态只写 `docs/current/product/`、`docs/current/technical/`。
+- 未实现内容只写 `.yongchun/versions/`，已实现状态只写 `docs/current/product/`、`docs/current/technical/`。
 - 版本发布的分支、tag 与回滚规则见[版本发布](../delivery/version-release.md)。
 - 每个版本必须有 `open-questions.md`，待确认事项只收敛在版本根目录。
 
