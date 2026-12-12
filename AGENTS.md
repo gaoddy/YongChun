@@ -38,7 +38,7 @@
 - 本仓库即 runbook 集合本身，没有服务端与客户端代码，接入项目所需的目录、框架、迁移与运维命令取值在本仓库不适用。
 - 文档位于 `runbooks/`，入口见 [runbooks/index.md](runbooks/index.md)。
 - 配置模板位于 `templates/`，当前提供 `worktree-merge-queue.toml`；复制位置、字段与校验方式见[Worktree 合并队列交付](runbooks/delivery/worktree-delivery.md)。
-- 任务计划的创建、结构与删除时机见[任务计划](runbooks/version/plan.md)；`.yongchun/` 只在项目根目录生成一份，所有分支与 worktree 共用，`plan/` 已忽略、不提交。
+- 任务计划的创建、结构与删除时机见[任务计划](runbooks/version/plan.md)；`.yongchun/` 只在项目根目录生成一份，所有分支与 worktree 共用，`versions/` 与 `plan/` 已忽略、不提交。
 - Agent 与 skill 产物分别由 `scripts/generate_runbook_agents.py` 与 `scripts/generate_runbook_skills.py` 从 runbook frontmatter 生成：Claude Code agent 在 `agents/`，Codex agent 在 `codex-agents/`，启用项的 skill 薄壳在 `skills/runbooks/`；生成物提交、禁止手改，规则见 [Runbook 与 Agent/Skill 映射](runbooks/runbook-agent-skill-mapping.md)。
 - 项目初始化的声明模板与取值填写见[项目初始化](runbooks/implementation/project-init.md)；产品定义收集见[产品初始化](runbooks/product/product-init.md)。
 - worktree 的唯一创建入口是 `skills/worktree/worktree-guard/scripts/worktree_create.sh`，绕过它的 `git worktree add` 由 `skills/worktree/worktree-guard/scripts/worktree_guard.sh` 在插件 `PreToolUse` 钩子中拒绝；规则与钩子配置见[Worktree 与分支](runbooks/implementation/worktree.md)。

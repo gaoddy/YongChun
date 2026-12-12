@@ -18,7 +18,7 @@ agent:
 
 - 先盘点、后迁移：先产出每篇文档的目标位置与处置，再动文件；盘点完成前不删除、不覆盖。
 - 只迁移、合并与拆分，不改写产品与技术结论；结论有误或缺漏时记入待确认项，按各自 runbook 处理。
-- 已实现内容进 `docs/current/product/`、`docs/current/technical/`；未实现内容进 `versions/<版本>/`；进行中的草案移到 `.yongchun/drafts/`，不留在 `docs/`；流程与规则留在 runbook 仓库，不写进 `docs/`。
+- 已实现内容进 `docs/current/product/`、`docs/current/technical/`；未实现内容进 `.yongchun/versions/<版本>/`；进行中的草案移到 `.yongchun/drafts/`；两者都不留在 `docs/`；流程与规则留在 runbook 仓库，不写进 `docs/`。
 - 同一结论只保留一处；重复内容合并到承载文档，其余位置改为链接。
 - 用 `git mv` 迁移以保留历史；一次提交只做一类处置，便于回滚。
 - 无法判断归属或版本的文档先列入待确认项，不凭猜测归档。
@@ -39,7 +39,7 @@ agent:
 - `docs/` 顶层与子目录符合[文档结构](structure/docs-structure.md)，无未归类文件。
 - 每篇文档有明确归属与状态标注，命名符合小写 kebab-case。
 - 无死链、无孤儿文档、无重复结论。
-- `versions/` 只含未实现内容，`docs/` 内没有草案与讨论记录。
+- `.yongchun/versions/` 只含未实现内容，`docs/` 内没有草案与讨论记录。
 - 迁移使用 `git mv`，历史可追溯；待确认项已记录。
 
 ## 相关

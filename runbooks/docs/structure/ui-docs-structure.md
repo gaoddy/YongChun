@@ -20,7 +20,7 @@ agent:
 | 场景 | 位置 | 状态标注 |
 | --- | --- | --- |
 | 已实现的页面、组件、设计系统 | `docs/current/product/ui/` | 已实现 |
-| 本版本的目标 UI | `docs/versions/<版本>/product/ui/` | 方案未实施 |
+| 本版本的目标 UI | `.yongchun/versions/<版本>/product/ui/` | 方案未实施 |
 | UI 需求变动 | `update/<YYYY-MM-DD>-<slug>/product.md` 的页面与交互部分 | 按[需求变动](../../version/requirement-change.md) |
 | 设计未决事项 | 版本 `open-questions.md` | — |
 
@@ -44,7 +44,7 @@ docs/current/product/ui/
     └── <组件>.md          一个组件一个文件，含页面内组件
 ```
 
-- 版本基线 `docs/versions/<版本>/product/ui/` 使用同一结构，只描述本版本目标。
+- 版本基线 `.yongchun/versions/<版本>/product/ui/` 使用同一结构，只描述本版本目标。
 - 文件与目录名用小写 kebab-case，与页面、组件的代码命名一致。
 - `tokens.md`、`icons.md`、`interactions.md` 在首次出现对应内容时创建，不预建空文件。
 
