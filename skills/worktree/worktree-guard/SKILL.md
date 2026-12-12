@@ -11,12 +11,12 @@ description: Use when creating, removing, or validating task worktrees, or when 
 - 需要校验 worktree 是否符合基线分支、分支前缀与根目录约定。
 - 需要拦截绕过唯一创建入口的 `git worktree` 调用。
 
-创建时机与交付流程不在本文件，按插件根目录的 `runbooks/implementation/worktree.md` 执行，路径相对本文件为 `../../../runbooks/implementation/worktree.md`。插件根目录在 Claude Code 为 `${CLAUDE_PLUGIN_ROOT}`，在 Codex 为插件安装目录。
+创建时机与交付流程不在本文件，按插件根目录的 `runbooks/implementation/worktree.md` 执行，路径相对本文件为 `../../../runbooks/implementation/worktree.md`。插件内命令由插件 `bin/` 提供并已加入 Bash 的 PATH；Bash 工具的子进程没有 `CLAUDE_PLUGIN_ROOT`，按该 runbook 的[插件命令](../../../runbooks/implementation/worktree.md#插件命令)执行。
 
 ## 唯一创建入口
 
 ```bash
-"${CLAUDE_PLUGIN_ROOT}/skills/worktree/worktree-guard/scripts/worktree_create.sh" <branch> [base] [--root DIR]
+yongchun-worktree-create <branch> [base] [--root DIR]
 ```
 
 - `<branch>` 必填，需带白名单前缀：`feature/`、`fix/`、`hotfix/`、`chore/`、`docs/`、`refactor/`、`test/`、`perf/`、`ci/`、`build/`、`release/`；前缀不在队列配置中提供。
@@ -38,7 +38,7 @@ git worktree remove .worktrees/<branch 的 / 换成 -> && git branch -d <branch>
 - `git worktree list`、`git worktree prune`：放行。
 - `git worktree remove|move|repair|lock|unlock`：命令中的路径必须解析到 `<repo>/.worktrees/` 下，否则拒绝。
 
-全局 `~/.claude/settings.json` 的配置见 `runbooks/implementation/worktree.md` 的「守卫」小节。
+钩子随插件提供，配置与排障见 `runbooks/implementation/worktree.md` 的「守卫」小节。
 
 ## 测试
 

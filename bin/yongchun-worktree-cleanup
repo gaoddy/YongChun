@@ -1,0 +1,5 @@
+#!/bin/sh
+# 插件 bin 入口：收尾清单，见 runbooks/implementation/worktree.md 的「插件命令」。
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+exec python3 "$root/skills/worktree/worktree-guard/scripts/worktree_cleanup.py" "$@"

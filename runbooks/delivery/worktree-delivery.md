@@ -130,25 +130,25 @@ agent:
 8. 中断后执行 `run --resume` 从已完成步骤继续；不要在未读取状态的情况下从头重跑。
 9. 由独立 worker 在已合入 `base_branch` 的记录 commit 上执行推送、部署与上传，并回报各自结果。
 
-辅助脚本（插件内路径）：
+辅助命令（插件 `bin/` 提供，见 [Worktree 与分支](../implementation/worktree.md#插件命令)）：
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/delivery/delivery-merge-queue/scripts/delivery_helper.py" plan \
+yongchun-delivery plan \
   --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径>
 ```
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/delivery/delivery-merge-queue/scripts/delivery_helper.py" prepare \
+yongchun-delivery prepare \
   --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径>
 ```
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/delivery/delivery-merge-queue/scripts/delivery_helper.py" run \
+yongchun-delivery run \
   --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径>
 ```
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/delivery/delivery-merge-queue/scripts/delivery_helper.py" run \
+yongchun-delivery run \
   --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径> --resume
 ```
 

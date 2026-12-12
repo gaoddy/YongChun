@@ -11,28 +11,28 @@ description: Use when a project delivers work through queue-gated base-branch me
 
 ## 执行
 
-按插件根目录的 `runbooks/delivery/worktree-delivery.md` 执行，路径相对本文件为 `../../../runbooks/delivery/worktree-delivery.md`。插件根目录在 Claude Code 为 `${CLAUDE_PLUGIN_ROOT}`，在 Codex 为插件安装目录（`~/.codex/plugins/cache` 下）。
+按插件根目录的 `runbooks/delivery/worktree-delivery.md` 执行，路径相对本文件为 `../../../runbooks/delivery/worktree-delivery.md`。插件内命令由插件 `bin/` 提供并已加入 Bash 的 PATH；Bash 工具的子进程没有 `CLAUDE_PLUGIN_ROOT`，按该 runbook 的[插件命令](../../../runbooks/implementation/worktree.md#插件命令)执行。
 
 runbook 规定配置字段、队列阶段、基线同步、验证矩阵、合并顺序、交接与失败处理；不要执行本文件之外的默认流程。
 
-## 辅助脚本
+## 辅助命令
 
-同目录 `scripts/delivery_helper.py`：
+`yongchun-delivery` 是 `scripts/delivery_helper.py` 的 bin 入口；Codex 端用插件安装目录下的脚本：
 
 ```bash
-python3 scripts/delivery_helper.py plan --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径>
+yongchun-delivery plan --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径>
 ```
 
 ```bash
-python3 scripts/delivery_helper.py prepare --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径>
+yongchun-delivery prepare --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径>
 ```
 
 ```bash
-python3 scripts/delivery_helper.py run --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径>
+yongchun-delivery run --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径>
 ```
 
 ```bash
-python3 scripts/delivery_helper.py run --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径> --resume
+yongchun-delivery run --config <配置文件> --branch <任务分支> --root <任务 worktree 绝对路径> --resume
 ```
 
 - 先执行 `plan`，确认根目录、队列步骤与基线同步 checkout 指向正确位置，再执行 `run`。

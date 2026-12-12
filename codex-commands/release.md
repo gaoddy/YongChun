@@ -5,7 +5,7 @@ argument-hint: <版本号或发版范围>
 
 按 yongchun 插件的 runbook 执行用户请求。
 
-1. 定位插件根目录：Claude Code 为插件根（环境变量 CLAUDE_PLUGIN_ROOT）；Codex 为插件安装目录，位于 `~/.codex/plugins/cache` 下。
+1. 定位插件根目录：Codex 为插件安装目录，位于 `~/.codex/plugins/cache` 下；Bash 子进程没有 `CLAUDE_PLUGIN_ROOT`，不要把它写进命令。
 2. 读取并按内容执行 `runbooks/delivery/version-release.md`。
 3. 先核对发布判定项；任一不满足时停止并报告，不进入合并与打 tag。
 4. 区分通用版本发布与本仓库插件发版；本仓库同时同步 `.claude-plugin/plugin.json` 与 `.codex-plugin/plugin.json` 的 `version`。

@@ -5,7 +5,7 @@ argument-hint: <产品描述>
 
 按 yongchun 插件的 runbook 初始化当前项目。
 
-1. 定位插件根目录：Claude Code 为插件根（环境变量 CLAUDE_PLUGIN_ROOT）；Codex 为插件安装目录，位于 `~/.codex/plugins/cache` 下。
+1. 定位插件根目录：Codex 为插件安装目录，位于 `~/.codex/plugins/cache` 下；Bash 子进程没有 `CLAUDE_PLUGIN_ROOT`，不要把它写进命令。
 2. 读取并按内容执行：
    - `runbooks/product/product-init.md`
    - `runbooks/implementation/project-init.md`

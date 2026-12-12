@@ -26,7 +26,8 @@ name = "<项目名>"
 base_branch = "develop"
 
 [worktree]
-# 创建只走插件提供的唯一入口；把 <插件根> 换成实际路径后使用。
+# 创建只走插件提供的唯一入口；把 <插件根> 换成实际路径后使用，取法见
+# runbooks/implementation/worktree.md 的「插件命令」。
 create = "sh <插件根>/skills/worktree/worktree-guard/scripts/worktree_create.sh {branch} {base_branch}"
 # clean 必须同时移除 worktree 并删除任务分支，合并后由 run 自动执行。
 clean = "git worktree remove --force .worktrees/$(printf '%s' {branch} | tr / -) && git branch -D {branch}"
