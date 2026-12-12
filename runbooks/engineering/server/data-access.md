@@ -1,6 +1,8 @@
 ---
 agent:
   effort: high
+skill:
+  enabled: true
 ---
 
 # Runbook：数据访问

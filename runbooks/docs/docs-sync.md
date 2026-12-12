@@ -1,6 +1,8 @@
 ---
 agent:
   effort: high
+skill:
+  enabled: true
 ---
 
 # Runbook：文档回写

@@ -1,6 +1,8 @@
 ---
 agent:
   effort: high
+skill:
+  enabled: true
 ---
 
 # Runbook：长轮询接口

@@ -1,6 +1,8 @@
 ---
 agent:
   effort: xhigh
+skill:
+  enabled: true
 ---
 
 # Runbook：产品功能需求澄清

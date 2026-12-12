@@ -1,6 +1,8 @@
 ---
 agent:
   effort: low
+skill:
+  enabled: true
 ---
 
 # Runbook：Flutter 构建

@@ -1,6 +1,8 @@
 ---
 agent:
   effort: high
+skill:
+  enabled: true
 ---
 
 # Runbook：SSE 接口

@@ -1,6 +1,8 @@
 ---
 agent:
   effort: high
+skill:
+  enabled: true
 ---
 
 # Runbook：体育竞技架构

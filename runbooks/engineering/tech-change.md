@@ -1,6 +1,8 @@
 ---
 agent:
   effort: xhigh
+skill:
+  enabled: true
 ---
 
 # Runbook：技术选型变更

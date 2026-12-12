@@ -1,6 +1,8 @@
 ---
 agent:
   effort: xhigh
+skill:
+  enabled: true
 ---
 
 # Runbook：代码库审计
