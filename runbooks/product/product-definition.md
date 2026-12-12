@@ -24,7 +24,7 @@ agent:
 | 需求总表与需求文档 | `docs/requirements/` | 按[产品需求文档](requirements-document.md)标注状态与实现版本 |
 | 需求澄清讨论记录 | `.yongchun/drafts/<需求-slug>.md` | 按[讨论记录](../implementation/discussion-record.md)标注状态，确认后回写 `update/` 并删除，不提交 |
 | 范围与排除项 | `.yongchun/versions/<版本>/scope.md`（按需） | 与版本基线同步 |
-| 已实现状态 | `docs/current/product/` | 代码落地的同一任务内写入，标注「已实现」 |
+| 指导性产品文档 | `docs/ai/product/` | 代码落地的同一任务内写入跨版本生效的规则，不标实现状态 |
 | 未确认事项 | `.yongchun/versions/<版本>/open-questions.md` | 确认后移出，结论写入对应产品文档 |
 
 ## 产品定义要素
@@ -41,7 +41,7 @@ agent:
 | 数据与字段 | 用户可见的字段、取值范围、格式与展示规则 |
 | 体验要求 | 可感知的响应与反馈要求，不写实现方案 |
 | 验收标准 | 每个功能对应的可观察结果，供测试与验收使用 |
-| 受影响文档 | 需要同步的 `docs/current/product/` 页面与规则 |
+| 受影响文档 | 需要同步的 `docs/ai/product/` 页面与规则 |
 
 ## 编写原则
 
@@ -80,7 +80,7 @@ agent:
 2. 列出功能清单与受影响页面，逐项写出产品定义要素。
 3. 标注文档状态：需求变动写「待确认」，版本基线写「方案未实施」。
 4. 按「完备性审查」逐项审查；有缺口先补齐并重审，无缺口后与用户确认产品规则，再把状态改为「已确认」，同步更新版本 `product/` 基线与 `scope.md`。
-5. 实现落地时按[文档回写](../docs/docs-sync.md)把已实现状态写入 `docs/current/product/`，并从 `update/` 删除已实现部分。
+5. 实现落地时按[文档回写](../docs/docs-sync.md)把跨版本生效的规则写入 `docs/ai/product/`，并从 `update/` 删除已实现部分。
 6. 产品规则后续调整时在原文件内更新，不新建目录或副本。
 
 ## 验证

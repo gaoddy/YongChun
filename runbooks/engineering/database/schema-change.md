@@ -31,7 +31,7 @@ agent:
 
 ## schema 文档
 
-- schema 文档：每张表在 `docs/current/technical/<模块>/models/` 下对应一个文件，同步建表或基线迁移中的定义，并列出 `keypath` 字段表与主键、索引、约束，形式见[文档结构](../../docs/structure/docs-structure.md#数据结构文档)；迁移与文档在同一任务内更新。
+- schema 文档：每张表在 `docs/ai/technical/<模块>/models/` 下对应一个文件，同步建表或基线迁移中的定义，并列出 `keypath` 字段表与主键、索引、约束，形式见[文档结构](../../docs/structure/docs-structure.md#数据结构文档)；迁移与文档在同一任务内更新。
 
 ## 步骤
 
@@ -39,14 +39,14 @@ agent:
 2. 选择不变量的表达方式：优先声明式约束，其次同一事务内的应用层写入。
 3. 修改 schema 与迁移代码，保持数据库不变量；数据访问规则见[数据访问](../server/data-access.md)。
 4. 在本地与 e2e 环境执行迁移，验证重建与升级两条路径。
-5. 在 `docs/current/technical/<模块>/models/` 更新表文档：同步原始定义与字段表，补主键、索引与约束。
+5. 在 `docs/ai/technical/<模块>/models/` 更新表文档：同步原始定义与字段表，补主键、索引与约束。
 
 ## 验证
 
 - 重建库迁移成功：`<重建命令>`
 - 升级迁移成功（已上线）：`<迁移命令>`
 - 端到端测试通过：`<e2e 入口>`
-- 每张表在 `docs/current/technical/` 有对应文件，定义与迁移文件一致，字段表覆盖全部字段。
+- 每张表在 `docs/ai/technical/` 有对应文件，定义与迁移文件一致，字段表覆盖全部字段。
 - 迁移执行后旧实例仍可读写（已上线）。
 
 ## 相关

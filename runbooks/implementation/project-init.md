@@ -24,11 +24,12 @@ agent:
 - 项目特有场景在 `AGENTS.md` 补充入口并指向本仓库对应 runbook；确需项目内独有的规则时新增单篇 runbook 并声明位置，不分叉整套目录。
 - 产品数据由[产品初始化](../product/product-init.md)确定后写入项目事实；本 runbook 不重新收集产品数据，缺失项不自行假设或留空。
 - 项目事实必须覆盖 runbook 正文中出现的全部 `<...>` 与 `{{...}}` 取值：服务端与客户端目录、框架、入口、构建与迁移命令、接口前缀等。工程数据不向用户提问：慢命令阈值默认 `120s`；测试入口在首个需求实施时按[Bazel 构建入口](../implementation/bazel.md)登记。
+- 项目事实登记项目用途：`提供给外部接入` 或 `自用`，作为发版记录是否需要「升级方法」的判定依据，见[文档结构](../docs/structure/docs-structure.md#发版记录-releases)。
 - 项目使用隔离 worktree 与合并队列交付时，从[配置模板](../../templates/worktree-merge-queue.toml)复制到 `.yongchun/worktree-merge-queue.toml` 并替换占位符；不使用队列时不创建该文件。是否使用不向用户提问，用户要求时再配置。
 - 项目阶段默认标记「开发阶段」；未上线前不做旧版兼容设计。
 - 带客户端时项目事实登记 UI 主题范围：深浅色两套写「深浅色」，单主题写明具体主题（仅浅色或仅深色）；单主题声明同步写入项目 UI 文档 `README.md` 的「主题与使用方式」。
 - 初始版本号默认 `0.0.1`，与首个版本目录名一致。
-- `docs/` 骨架在项目内建立：`docs/README.md`、`docs/current/README.md`、`docs/current/product/`、`docs/current/technical/`、`docs/requirements/README.md`，结构按[文档结构](../docs/structure/docs-structure.md)。
+- `docs/` 骨架在项目内建立：`docs/README.md`、`docs/ai/README.md`、`docs/ai/product/`、`docs/ai/technical/`、`docs/requirements/README.md`，结构按[文档结构](../docs/structure/docs-structure.md)。
 - 首个版本目录建在项目根 `.yongchun/versions/<版本>/`，随 `.yongchun/` 不提交，与 `docs/` 分开，见[版本文档结构](../docs/structure/version-docs-structure.md#版本目录)。
 - Claude Code 通过公开 marketplace 使用命令层：`/plugin marketplace add gaoddy/YongChun` 后安装 `yongchun@yongchun`；本地开发可用 `claude --plugin-dir <本仓库路径>`。不复制 runbook 或命令文件到项目。
 
@@ -50,7 +51,7 @@ agent:
 - 首个版本功能列表已写入 `.yongchun/versions/0.0.1/README.md`；未定项已在 `open-questions.md`，无自行假设。
 - 产品初始化草稿已落盘并删除（若曾存在）。
 - 带客户端时 UI 主题范围已写入项目事实；单主题项目已同步写入项目 UI 文档 `README.md` 的「主题与使用方式」。
-- 初始化过程未向用户询问测试入口等工程数据；项目事实中慢命令阈值已写默认值 `120s`。
+- 初始化过程未向用户询问测试入口等工程数据；项目事实中慢命令阈值已写默认值 `120s`，项目用途已登记为「提供给外部接入」或「自用」。
 - 项目内不存在 `runbooks/` 副本；`AGENTS.md` 声明的仓库与 `runbooks/index.md` 可访问。
 - `CLAUDE.md` 只引入 `AGENTS.md`，项目内无重复规则。
 - 项目事实覆盖全部 `<...>` 与 `{{...}}` 取值，无占位符残留。

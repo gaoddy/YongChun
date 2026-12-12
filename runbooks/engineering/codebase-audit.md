@@ -51,7 +51,7 @@ agent:
 
 ### 结论落点
 
-- 审计结论写入版本 `technical/` 或 `docs/current/technical/` 的对应模块文档，按[文档写作](../docs/docs-writing.md)与[文档回写](../docs/docs-sync.md)回写；不新建审计报告、问题清单或历史变更日志。
+- 审计结论写入版本 `technical/` 或 `docs/ai/technical/` 的对应模块文档，按[文档写作](../docs/docs-writing.md)与[文档回写](../docs/docs-sync.md)回写；不新建审计报告、问题清单或历史变更日志。
 - 可立即执行的简化按[任务执行与交付](../implementation/change-delivery.md)进入任务；无法立即执行的写入版本 `open-questions.md`。
 - 满足[决策记录](../version/decision-record.md)门槛的保留理由与被否决的重构方案，按该 runbook 记录，使后续审计不再重复提出。
 

@@ -72,7 +72,7 @@ agent:
 
 - 确认顺序不可跳过：产品确认（含完备性审查）→ 技术确认 → 任务拆分；前一阶段未确认不进入下一步。四阶段划分见[验收标准与映射](../implementation/acceptance.md)。
 - 版本内只描述本版本，不引用后续版本。
-- 未实现内容只写 `.yongchun/versions/`，已实现状态只写 `docs/current/product/`、`docs/current/technical/`。
+- 未实现内容只写 `.yongchun/versions/`；跨版本生效的指导性规范只写 `docs/ai/product/`、`docs/ai/technical/`，实现状态由需求文档的「实现版本」记录。
 - 版本发布的分支、tag 与回滚规则见[版本发布](../delivery/version-release.md)。
 - 每个版本必须有 `open-questions.md`，待确认事项只收敛在版本根目录。
 

@@ -19,12 +19,12 @@ agent:
 ```text
 docs/
 ├── README.md            文档总索引与登记入口
-├── current/             当前代码已实现的状态
-│   ├── README.md        已实现文档入口，指向 product/ 与 technical/
-│   ├── product/         已实现的产品状态
+├── ai/                  指导性文档：产品与技术规范
+│   ├── README.md        指导性文档入口，指向 product/ 与 technical/
+│   ├── product/         产品规范：规则、页面与交互
 │   │   ├── README.md    产品文档索引
 │   │   └── ui/          UI 设计系统、页面与组件，见 UI 文档
-│   └── technical/       已实现的技术状态
+│   └── technical/       技术规范：契约、数据模型与技术约定
 │       └── README.md    技术文档索引
 ├── decisions/           已采用的决策与已否决的请求（跨版本）
 │   └── README.md        决策记录索引
@@ -35,13 +35,14 @@ docs/
 │   └── <版本>.md        单个版本的更新内容
 ```
 
-- `docs/` 保存状态、记录与已发布内容：已实现的状态 `current/`，跨版本决策 `decisions/`，跨版本需求 `requirements/`，已发布版本的更新内容 `releases/`；`current/` 对应当前代码实现，不写方案与规划。
+- `docs/` 保存指导、记录与已发布内容：指导性文档 `ai/`，跨版本决策 `decisions/`，跨版本需求 `requirements/`，已发布版本的更新内容 `releases/`。
+- `docs/ai/` 是指导性文档，写项目当前应当遵循的产品与技术规范，是实现的依据；不按版本记录实现状态，某个需求是否已落地只由需求文档与需求总表的「实现版本」列记录。
 - 未实现的版本内容、任务计划、讨论草稿与中间产物等本地工作目录不放在 `docs/`，统一写在主仓库根目录的 `.yongchun/`：版本内容在 `.yongchun/versions/`，任务计划在 `.yongchun/plan/`，讨论草稿在 `.yongchun/drafts/`；该目录只在根目录生成一份，所有分支与任务 worktree 共用，整体已忽略、不提交（见下文[版本文档结构](#版本文档结构)、[实施计划](#实施计划-plan)与[讨论记录](../../implementation/discussion-record.md)）。
 - 协作原则在根 `AGENTS.md`，流程与操作手册在 runbook 仓库（位置见 `AGENTS.md` 声明）；三者不互相复制内容。
 - 一级目录职责固定；新增一级目录前先确认现有目录无法承载，并在 `docs/README.md` 登记其职责。
 - `decisions/` 存放跨版本的结论与否决记录：一个决策或一个被否决的概念一个文件，写入时机与写法见[决策记录](../../version/decision-record.md)；版本内未决事项仍写版本 `open-questions.md`，确认后按该规则决定是否进入 `decisions/`。
 - `requirements/` 存放跨版本的产品需求总表与单个需求文档：`README.md` 为需求总表，一个需求一份文档，长期保留；文件形式见下文[产品需求文档](#产品需求文档-requirements)，登记、状态与同步规则见[产品需求文档](../../product/requirements-document.md)。
-- `current/product/`、`current/technical/` 按模块或业务域建子目录，不在根目录堆积文件；每个子目录必须有 `README.md` 说明范围并索引其中的文件。
+- `ai/product/`、`ai/technical/` 按模块或业务域建子目录，不在根目录堆积文件；每个子目录必须有 `README.md` 说明范围并索引其中的文件。
 - `.yongchun/versions/<版本>/` 的结构固定为 `README.md`、`open-questions.md`、`scope.md`（按需）、`product/`、`technical/`、`update/`、`bugfix/`，细节见[版本文档结构](version-docs-structure.md)。
 - `releases/` 记录已发布版本的更新内容，一个版本一个文件，发版时写入，形式见下文[发版记录](#发版记录-releases)。
 - `.yongchun/plan/` 只保存实施中的任务计划，一个计划一个目录，已忽略、不提交，结构见下文[实施计划](#实施计划-plan)。
@@ -62,6 +63,7 @@ docs/
 | 更新内容 | 按「新增」「调整」「修复」分组，没有的组写「无」 |
 
 - 每条写用户可感知的变化，一句话说明；不写实现细节、备选方案与未发布内容。
+- 项目事实声明「提供给外部接入」时，文件增加「升级方法」一节：写接入方从上一发布版本升级到本版本需要执行的步骤，包括依赖与配置变更、数据迁移、接口兼容处理与回滚方式；自用项目不设该节。
 - 内容来源为版本 `README.md` 与 `update/`、`bugfix/` 中已确认的改动，不复制需求与技术方案原文。
 - 已发布的记录不修改；内容有误时提升版本号重新发布，并在新版本的记录中说明。
 - `releases/README.md` 按版本倒序列出全部发版记录与一句话说明。
@@ -102,7 +104,7 @@ docs/
 
 - 标题：`#` 级标题与文件名一致，使用名词短语；层级不跳级，最多三级。
 - 范围说明：标题下一段说明本文档描述什么、不描述什么，以及它对应的目录职责。
-- 状态标注：`docs/current/product/`、`docs/current/technical/` 文档标注「已实现」；版本 `product/`、`technical/` 标注「方案未实施」；`update/` 内文件按[需求变动](../../version/requirement-change.md)的状态规则；`docs/requirements/README.md` 作为需求总表，按[产品需求文档](../../product/requirements-document.md)标注状态与实现版本；其余 `README.md` 索引不标状态。
+- 状态标注：`docs/ai/` 下的指导性文档不标实现状态；版本 `product/`、`technical/` 标注「方案未实施」；`update/` 内文件按[需求变动](../../version/requirement-change.md)的状态规则；`docs/requirements/README.md` 作为需求总表，按[产品需求文档](../../product/requirements-document.md)标注状态与实现版本；其余 `README.md` 索引不标状态。
 - 章节顺序：先总览后细节；规则用列表，字段与对照用表格，操作步骤用编号列表，命令与输出用代码块并标注语言。
 - 相关文档：文末用相对链接列出上游规则、下游文档与索引；链接到具体文件，不复述对方内容。
 - 不写决策过程、备选方案、历史版本与聊天结论；结论直接写进承载它的文档，满足[决策记录](../../version/decision-record.md)门槛的写在 `decisions/`。`.yongchun/drafts/` 讨论记录可保留待确认项与否决原因，随收尾删除。
@@ -110,7 +112,7 @@ docs/
 
 ## 数据结构文档
 
-- 每个数据结构一个文件，放在 `docs/current/technical/<模块>/models/<名称>.md`：领域模型、值对象、传输结构、枚举与数据库表都按所属模块落位，目录与文件名沿用代码中的模块与类型名并转为小写 kebab-case（`OrderItem` → `order-item.md`）。
+- 每个数据结构一个文件，放在 `docs/ai/technical/<模块>/models/<名称>.md`：领域模型、值对象、传输结构、枚举与数据库表都按所属模块落位，目录与文件名沿用代码中的模块与类型名并转为小写 kebab-case（`OrderItem` → `order-item.md`）。
 - `models/README.md` 索引本目录：一行一个结构，写名称与一句话说明；结构名与表名同名时，表文档用 `<表名>-table.md` 区分。
 - 文件固定分两部分，顺序不变：
   1. 原始定义代码：从源码原样复制整段定义，代码块标注语言，并写明来源路径与定义名；数据库表取建表或基线迁移文件中的定义。定义变化时同一任务内同步，文档与源码不一致视为未完成。
@@ -125,13 +127,13 @@ docs/
 - `keypath` 用点号表示嵌套路径，数组元素加 `[]`；嵌套对象逐层列出，不合并为一行。
 - 类型写源码中的类型名并保留可选性（如 `string | null`）；单位、精度与默认值写在类型列或说明列。
 - 说明写字段语义、取值范围与约束，不重复类型。
-- 与产品的对应关系写该字段承载的产品规则、页面或展示位置，并链接 `docs/current/product/` 对应文档；不对外暴露的字段写「不对外展示」。
+- 与产品的对应关系写该字段承载的产品规则、页面或展示位置，并链接 `docs/ai/product/` 对应文档；不对外暴露的字段写「不对外展示」。
 - 枚举文件的字段说明表改为取值表：`keypath` 列写枚举取值，其余列同表。
 
 ## 索引与导航
 
 - `docs/README.md` 是总索引，列出各目录入口与跨版本文档，不重复正文内容；`requirements/` 入口登记为需求总表。
-- `current/README.md` 是已实现状态的入口，指向 `product/README.md` 与 `technical/README.md`，不列具体文件。
+- `ai/README.md` 是指导性文档的入口，指向 `product/README.md` 与 `technical/README.md`，不列具体文件。
 - 每个子目录的 `README.md` 列出本目录文件与一句话说明，作为该目录入口；`requirements/README.md` 即需求总表，同时承担该目录索引。
 - 索引只链一层：总索引指向子目录 `README.md`，子目录索引指向具体文件，避免两级索引重复列同一文件。
 - 新增、移动、重命名或删除文档时，同一任务内更新索引与所有入链，不留孤儿文档与死链。
@@ -142,11 +144,11 @@ docs/
 - `update/<YYYY-MM-DD>-<slug>/` 与 `bugfix/<YYYY-MM-DD>-<slug>/` 的日期取建立当天，slug 规则见[需求变动](../../version/requirement-change.md)。
 - 版本内文档只描述本版本，不链接后续版本；后续版本可以引用前面版本。
 - 版本完成后删除版本内的 `product/`、`technical/` 基线，保留 `README.md` 与 `open-questions.md` 作为版本记录。
-- 版本 `product/ui/` 与 `docs/current/product/ui/` 的文件形式见[UI 文档结构](ui-docs-structure.md)。
+- 版本 `product/ui/` 与 `docs/ai/product/ui/` 的文件形式见[UI 文档结构](ui-docs-structure.md)。
 
 ## 步骤
 
-1. 判断文档属于已实现状态、版本目标还是跨版本规则，确定目录与层级。
+1. 判断文档属于指导性规范、版本目标还是跨版本规则，确定目录与层级。
 2. 按顶层结构放置文件，套用命名与拆分规则。
 3. 按内部结构写标题、范围说明、状态与章节。
 4. 更新子目录 `README.md` 与 `docs/README.md` 索引，补齐入链。
@@ -154,9 +156,9 @@ docs/
 
 ## 验证
 
-- 文件与目录归属正确，`docs/` 内没有规则或流程内容。
+- 文件与目录归属正确，`docs/` 内没有流程内容；跨版本生效的规范写入 `ai/` 的指导性文档。
 - 命名符合小写 kebab-case，一文件一主题。
-- 文档有范围说明与状态标注，标题层级不跳级。
+- 文档有范围说明，标题层级不跳级；指导性文档不标实现状态，版本与需求文档状态标注正确。
 - 数据结构与数据库表一个文件一个结构，含原始定义代码与 `keypath` 字段表。
 - `decisions/` 一个决策或一个概念一个文件，编号连续、无同一概念的重复记录；写入门槛与理由写法符合[决策记录](../../version/decision-record.md)。
 - 索引与入链完整，无死链与孤儿文档。

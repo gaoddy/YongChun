@@ -7,7 +7,7 @@ agent:
 
 ## 适用场景
 
-- 新建或调整 `docs/current/product/ui/`、版本 `product/ui/` 与 UI 需求文档，确认页面、组件、设计系统文档的文件形式与落点。
+- 新建或调整 `docs/ai/product/ui/`、版本 `product/ui/` 与 UI 需求文档，确认页面、组件、设计系统文档的文件形式与落点。
 - UI 的设计与实现流程见[UI 设计](../../product/ui/ui-design.md)与 `ui/` 分册；本文只规定文档形式。
 
 ## 前置读取
@@ -17,21 +17,21 @@ agent:
 
 ## 落点
 
-| 场景 | 位置 | 状态标注 |
+| 场景 | 位置 | 说明 |
 | --- | --- | --- |
-| 已实现的页面、组件、设计系统 | `docs/current/product/ui/` | 已实现 |
-| 本版本的目标 UI | `.yongchun/versions/<版本>/product/ui/` | 方案未实施 |
+| 页面、组件与设计系统的规范 | `docs/ai/product/ui/` | 指导性文档，不标实现状态 |
+| 本版本的目标 UI | `.yongchun/versions/<版本>/product/ui/` | 标注「方案未实施」 |
 | UI 需求变动 | `update/<YYYY-MM-DD>-<slug>/product.md` 的页面与交互部分 | 按[需求变动](../../version/requirement-change.md) |
 | 设计未决事项 | 版本 `open-questions.md` | — |
 
 - UI 需求变动不新建文件，写在需求 `product.md` 内；目录与状态规则见[版本文档结构](version-docs-structure.md#需求变动-update)。
-- 只描述当前代码已实现的 UI 写入 `docs/current/product/ui/`；未实现的目标形态只写入版本基线或需求目录。
+- 项目当前应当遵循的 UI 规范写入 `docs/ai/product/ui/`，不按版本记录实现状态；未实现的目标形态只写入版本基线或需求目录。
 - 不单独建「设计稿目录」；设计结论写入上述文档，原型与外部设计文件只留链接。
 
 ## 目录结构
 
 ```text
-docs/current/product/ui/
+docs/ai/product/ui/
 ├── README.md              设计系统入口：概览、页面与组件索引
 ├── tokens.md              设计令牌清单
 ├── icons.md               图标清单
@@ -72,7 +72,7 @@ docs/current/product/ui/
 | 阶段 | 动作 |
 | --- | --- |
 | 设计确认 | 结论写入版本 `product/ui/` 或需求 `product.md`，标「方案未实施」 |
-| 代码落地 | 同一任务写入 `docs/current/product/ui/`，状态改为「已实现」，删除 `update/` 中已实现部分；版本 `product/ui/` 基线保留到版本完成 |
+| 代码落地 | 同一任务把规则写入 `docs/ai/product/ui/`，删除 `update/` 中已实现部分；需求文档状态改为「已实现」并在发版时回填实现版本；版本 `product/ui/` 基线保留到版本完成 |
 | 版本完成 | 删除版本 `product/ui/` 基线，保留 `README.md` 与 `open-questions.md` |
 | 删除或替换 UI | 同一任务删除对应页面、组件文档与索引条目，不留孤儿文件 |
 
@@ -81,15 +81,15 @@ docs/current/product/ui/
 
 ## 步骤
 
-1. 判断内容属于已实现状态、版本目标还是需求变动，按落点表选位置。
+1. 判断内容属于指导性规范、版本目标还是需求变动，按落点表选位置。
 2. 按目录结构建立或更新文件，一个页面、一个组件各一个文件；页面内组件同样建 `components/<组件>.md`。
 3. 按文件职责写内容，状态、入口与出口逐项列全，链接代替复制。
 4. 更新 `README.md` 与 `pages/`、`components/` 索引。
-5. 代码落地后回写 `docs/current/product/ui/`，删除 `update/` 中已实现部分；版本基线在版本完成时删除。
+5. 代码落地后回写 `docs/ai/product/ui/`，删除 `update/` 中已实现部分；版本基线在版本完成时删除。
 
 ## 验证
 
-- 文件在正确落点，状态标注与实际实现一致。
+- 文件在正确落点；指导性文档不标实现状态，版本与需求文档状态标注正确。
 - 页面与组件一文件一主题，页面状态完整，无复制其他文档内容。
 - 页面内组件也有独立组件文件，页面「关联组件」与组件「使用者」链接一致可解析。
 - 索引与入链按[文档结构](docs-structure.md#索引与导航)校验，无死链与孤儿文档。

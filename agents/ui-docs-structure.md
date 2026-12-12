@@ -1,6 +1,6 @@
 ---
 name: ui-docs-structure
-description: "UI 文档结构：新建或调整 `docs/current/product/ui/`、版本 `product/ui/` 与 UI 需求文档，确认页面、组件、设计系统文档的文件形式与落点"
+description: "UI 文档结构：新建或调整 `docs/ai/product/ui/`、版本 `product/ui/` 与 UI 需求文档，确认页面、组件、设计系统文档的文件形式与落点"
 effort: high
 ---
 
