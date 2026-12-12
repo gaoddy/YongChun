@@ -58,7 +58,7 @@ agent:
 | 内容特征 | 结论 | 例子 |
 | --- | --- | --- |
 | 含脚本、钩子或固定命令序列，产出可执行结果 | 必须 skill 化 | `bugfix`、`new-api`、`version-release`、`bazel.md` |
-| 无可执行脚本，但需要在用户未点名时由模型自动发现并进入固定流程 | 可 skill 化，按迁移批次决定 | `plan`、`requirement-change`、`ui-design` |
+| 无可执行脚本，但需要在用户未点名时由模型自动发现并进入固定流程 | 可 skill 化 | `plan`、`requirement-change`、`ui-design` |
 | 已由手写 skill 承载 | 不重复生成薄壳 | `worktree.md` → `worktree-guard`；`worktree-delivery.md` → `delivery-merge-queue` |
 | 只约束写作与表述、只解释概念或只做约定 | 保持 runbook，不建 skill | `docs-writing`、`explanation`、`terminal-execution.md` |
 | 维护文档、索引与目录说明 | 不参与 | `runbook.md`、`runbook-agent-skill-mapping.md`、`index.md`、`README.md` |
@@ -88,15 +88,12 @@ skill:
 - 当所有生成项被移除（例如全部 `skill.enabled` 回退），生成器会删除空的 `skills/runbooks/` 目录；此时必须同步从两端插件清单的 `skills` 数组移除 `./skills/runbooks/`，再运行 `bazel run //scripts:plugin_selfcheck` 确认分组已清理。
 - 生成物只读：改规则先改 runbook，再运行生成器，不直接编辑 `skills/runbooks/` 下的 `SKILL.md`。
 
-### 迁移顺序
+### 迁移状态
 
-按触发频率分批迁移，每批单独验证后再进入下一批：
-
-1. 批次 1：`claude-commands/` 的 12 个命令各自第一个 `@` 引用的主 runbook，共 12 篇：`engineering/algorithm-design.md`、`version/bugfix.md`、`implementation/change-delivery.md`、`docs/docs-restructure.md`、`product/feature-feasibility.md`、`product/feature-requirements.md`、`product/product-init.md`、`engineering/server/new-api.md`、`version/plan.md`、`delivery/version-release.md`、`delivery/server-deploy.md`、`product/ui/ui-design.md`。命令的次要引用是前置阅读，不随批次 1 生成。
-2. 批次 2：[任务执行与交付](implementation/change-delivery.md)场景判定表中的其余 runbook。
-3. 批次 3：其余判定为必须或可选 skill 的 runbook，按目录顺序。
-
-每批完成标准：为对应 runbook 加 `skill.enabled: true` → 运行 `bazel run //scripts:generate_skills` → 首次生成时更新两端清单，并在 `README.md` 的 `skills/` 目录树中加入 `runbooks/` 条目 → `bazel run //scripts:generate_skills -- --check`、`bazel run //scripts:generate_agents -- --check`、`bazel run //scripts:check_runbooks`、`bazel run //scripts:plugin_selfcheck` 与 `bazel test //...` 全部通过。
+- 迁移已完成：判定为必须或可选的 runbook 全部带 `skill.enabled: true`，`skills/runbooks/` 现有 71 个薄壳；未标记的 7 篇为纯写作与约定（`docs-writing`、`explanation`、`terminal-execution`）、手写 skill 承载（`worktree`、`worktree-delivery`）与维护文档（`runbook`、`runbook-agent-skill-mapping`）。
+- 新增或调整 runbook 时按上文判定直接决定是否标记，不分批、不留待办清单。
+- 完成标准：为 runbook 加 `skill.enabled: true` → 运行 `bazel run //scripts:generate_skills` → `bazel run //scripts:generate_skills -- --check`、`bazel run //scripts:generate_agents -- --check`、`bazel run //scripts:check_runbooks`、`bazel run //scripts:plugin_selfcheck` 与 `bazel test //scripts:all` 全部通过。
+- 两端插件清单的 `skills` 数组已声明 `./skills/runbooks/`，新增薄壳不再改清单；仅当全部启用项被移除时按上文从两端清单删除该分组。
 
 ## 步骤
 
