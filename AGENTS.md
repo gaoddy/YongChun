@@ -118,6 +118,6 @@
 | 客户端运行、联调与实机验证 | [runbooks/engineering/client/runtime.md](runbooks/engineering/client/runtime.md) |
 | Flutter 客户端构建、产物、混淆与签名 | [runbooks/engineering/client/flutter-build.md](runbooks/engineering/client/flutter-build.md) |
 | 文档写作与表述规范 | [runbooks/docs/docs-writing.md](runbooks/docs/docs-writing.md) |
-| 按受众层次解释代码、概念、报错或方案 | [runbooks/docs/explanation.md](runbooks/docs/explanation.md) |
+| 按受众层次解释代码、概念、报错或方案，或用 AskUserQuestion 按 ELI5 提问 | [runbooks/docs/explanation.md](runbooks/docs/explanation.md) |
 | 新建文档、调整 docs/ 目录与文档结构 | [runbooks/docs/structure/docs-structure.md](runbooks/docs/structure/docs-structure.md) |
 | 按 runbook 模式重构现有 docs 目录 | [runbooks/docs/docs-restructure.md](runbooks/docs/docs-restructure.md) |

@@ -132,7 +132,7 @@
 | 任务 / 触发 | 读 |
 | --- | --- |
 | 文档写作与表述规范 | [docs/docs-writing.md](docs/docs-writing.md) |
-| 按受众层次解释代码、概念、报错或方案（ELI5） | [docs/explanation.md](docs/explanation.md) |
+| 按受众层次解释代码、概念、报错或方案，或用 AskUserQuestion 按 ELI5 提问 | [docs/explanation.md](docs/explanation.md) |
 | 代码实现后的文档回写 | [docs/docs-sync.md](docs/docs-sync.md) |
 | 把现有 docs 目录重构为 runbook 文档结构 | [docs/docs-restructure.md](docs/docs-restructure.md) |
 | 文档结构分册索引与阅读顺序 | [docs/structure/README.md](docs/structure/README.md) |
