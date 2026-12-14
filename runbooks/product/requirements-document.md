@@ -82,7 +82,7 @@ skill:
 - `update/<需求>/technical.md` 链接需求文档，不重复产品规则。
 - 实现完成后按[文档回写](../docs/docs-sync.md)回写 `docs/ai/product/`，需求文档状态改为「已实现」，同步需求总表；发版时把实现版本回填为本次发布的版本号。
 - 需求相关的待定夺事项写入需求文档；版本 `open-questions.md` 只登记跨需求或归属不明的事项，同一事项不重复登记。
-- 满足[决策记录](../version/decision-record.md)门槛的结论另写入 `docs/decisions/`，需求文档只链接。
+- 满足[决策记录](../version/decision-record.md)门槛的结论另写入 `docs/decisions/`（对未来指引）与 `.yongchun/decisions/`（详细记录），需求文档只链接。
 
 ## 登记与更新时机
 

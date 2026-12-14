@@ -28,7 +28,7 @@ docs/
 │   │   └── ui/          UI 设计系统、页面与组件，见 UI 文档
 │   └── technical/       技术规范：契约、数据模型与技术约定
 │       └── README.md    技术文档索引
-├── decisions/           已采用的决策与已否决的请求（跨版本）
+├── decisions/           决策对未来的指引（跨版本）
 │   └── README.md        决策记录索引
 ├── requirements/        全部产品需求汇总与单个需求文档（跨版本）
 │   └── README.md        需求总表
@@ -37,12 +37,12 @@ docs/
 │   └── <版本>.md        单个版本的更新内容
 ```
 
-- `docs/` 保存指导、记录与已发布内容：指导性文档 `ai/`，跨版本决策 `decisions/`，跨版本需求 `requirements/`，已发布版本的更新内容 `releases/`。
+- `docs/` 保存指导、记录与已发布内容：指导性文档 `ai/`，跨版本决策指引 `decisions/`，跨版本需求 `requirements/`，已发布版本的更新内容 `releases/`。
 - `docs/ai/` 是指导性文档，写项目当前应当遵循的产品与技术规范，是实现的依据；不按版本记录实现状态，某个需求是否已落地只由需求文档与需求总表的「实现版本」列记录。
-- 未实现的版本内容、任务计划、讨论草稿与中间产物等本地工作目录不放在 `docs/`，统一写在主仓库根目录的 `.yongchun/`：版本内容在 `.yongchun/versions/`，任务计划在 `.yongchun/plan/`，讨论草稿在 `.yongchun/drafts/`；该目录只在根目录生成一份，所有分支与任务 worktree 共用，整体已忽略、不提交（见下文[版本文档结构](#版本文档结构)、[实施计划](#实施计划-plan)与[讨论记录](../../implementation/discussion-record.md)）。
+- 未实现的版本内容、任务计划、讨论草稿与中间产物等本地工作目录不放在 `docs/`，统一写在主仓库根目录的 `.yongchun/`：版本内容在 `.yongchun/versions/`，任务计划在 `.yongchun/plan/`，讨论草稿在 `.yongchun/drafts/`，决策详细记录在 `.yongchun/decisions/`；该目录只在根目录生成一份，所有分支与任务 worktree 共用，整体已忽略、不提交（见下文[版本文档结构](#版本文档结构)、[实施计划](#实施计划-plan)与[讨论记录](../../implementation/discussion-record.md)）。
 - 协作原则在根 `AGENTS.md`，流程与操作手册在 runbook 仓库（位置见 `AGENTS.md` 声明）；三者不互相复制内容。
 - 一级目录职责固定；新增一级目录前先确认现有目录无法承载，并在 `docs/README.md` 登记其职责。
-- `decisions/` 存放跨版本的结论与否决记录：一个决策或一个被否决的概念一个文件，写入时机与写法见[决策记录](../../version/decision-record.md)；版本内未决事项仍写版本 `open-questions.md`，确认后按该规则决定是否进入 `decisions/`。
+- `decisions/` 只保留影响未来的决策指引：一个决策或一个被否决的概念一个文件，写入时机与写法见[决策记录](../../version/decision-record.md)；决策的详细记录写在 `.yongchun/decisions/`；版本内未决事项仍写版本 `open-questions.md`，确认后按该规则决定是否进入 `decisions/`。
 - `requirements/` 存放跨版本的产品需求总表与单个需求文档：`README.md` 为需求总表，一个需求一份文档，长期保留；文件形式见下文[产品需求文档](#产品需求文档-requirements)，登记、状态与同步规则见[产品需求文档](../../product/requirements-document.md)。
 - `ai/product/`、`ai/technical/` 按模块或业务域建子目录，不在根目录堆积文件；每个子目录必须有 `README.md` 说明范围并索引其中的文件。
 - `.yongchun/versions/<版本>/` 的结构固定为 `README.md`、`open-questions.md`、`scope.md`（按需）、`product/`、`technical/`、`update/`、`bugfix/`，细节见[版本文档结构](version-docs-structure.md)。
@@ -74,7 +74,8 @@ docs/
 ## 决策记录 `decisions/`
 
 - 路径：`docs/decisions/<四位编号>-<slug>.md`，一个决策一个文件，编号连续递增；被否决的请求放在 `docs/decisions/rejected/<概念 slug>.md`，一个概念一个文件。
-- 文件固定包含标题与一段正文：标题是结论或概念名；正文写结论、原因与排除的替代方案，一段即可，不强制分节。
+- 文件固定包含标题与一段正文：标题是结论或概念名；正文只写影响未来的指引，即当前结论与后续必须遵守的边界、不得再提出的做法；不写原因展开、备选方案评估过程与历史请求。
+- 决策的详细记录写在主仓库根目录 `.yongchun/decisions/`，与 `docs/decisions/` 一一对应、文件名相同（被否决的在 `.yongchun/decisions/rejected/`）；写原因、排除的替代方案与理由、影响面与历史请求，随 `.yongchun/` 忽略、不提交。
 - `decisions/README.md` 与 `decisions/rejected/README.md` 各列出本目录记录与一句话结论。
 - 写入门槛、理由写法与更新规则见[决策记录](../../version/decision-record.md)，不在本节重复。
 
@@ -109,7 +110,7 @@ docs/
 - 状态标注：`docs/ai/` 下的指导性文档不标实现状态；版本 `product/`、`technical/` 标注「方案未实施」；`update/` 内文件按[需求变动](../../version/requirement-change.md)的状态规则；`docs/requirements/README.md` 作为需求总表，按[产品需求文档](../../product/requirements-document.md)标注状态与实现版本；其余 `README.md` 索引不标状态。
 - 章节顺序：先总览后细节；规则用列表，字段与对照用表格，操作步骤用编号列表，命令与输出用代码块并标注语言。
 - 相关文档：文末用相对链接列出上游规则、下游文档与索引；链接到具体文件，不复述对方内容。
-- 不写决策过程、备选方案、历史版本与聊天结论；结论直接写进承载它的文档，满足[决策记录](../../version/decision-record.md)门槛的写在 `decisions/`。`.yongchun/drafts/` 讨论记录可保留待确认项与否决原因，随收尾删除。
+- 不写决策过程、备选方案、历史版本与聊天结论；结论直接写进承载它的文档，满足[决策记录](../../version/decision-record.md)门槛的在 `decisions/` 写对未来指引，详细记录写 `.yongchun/decisions/`。`.yongchun/drafts/` 讨论记录可保留待确认项与否决原因，随收尾删除。
 - 不内嵌大段代码，指向源码路径；必要的片段只保留能说明问题的最小部分。数据结构文档除外，按下文「数据结构文档」整段同步定义代码。
 
 ## 数据结构文档
@@ -162,7 +163,7 @@ docs/
 - 命名符合小写 kebab-case，一文件一主题。
 - 文档有范围说明，标题层级不跳级；指导性文档不标实现状态，版本与需求文档状态标注正确。
 - 数据结构与数据库表一个文件一个结构，含原始定义代码与 `keypath` 字段表。
-- `decisions/` 一个决策或一个概念一个文件，编号连续、无同一概念的重复记录；写入门槛与理由写法符合[决策记录](../../version/decision-record.md)。
+- `decisions/` 一个决策或一个概念一个文件，编号连续、无同一概念的重复记录，文件只含对未来的指引；详细记录在 `.yongchun/decisions/` 与之一一对应；写入门槛与理由写法符合[决策记录](../../version/decision-record.md)。
 - 索引与入链完整，无死链与孤儿文档。
 - `docs/` 内没有讨论记录；`.yongchun/drafts/` 讨论收尾后已删除并回写正式文档。
 - 正式文档内容为结论，无决策过程、备选方案与历史记录。

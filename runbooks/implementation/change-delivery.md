@@ -107,7 +107,7 @@ skill:
 
 ### 本地数据
 
-- 任务开发的本地文档统一放在主仓库根目录的 `.yongchun/`：讨论草稿在 `.yongchun/drafts/`，实施计划在 `.yongchun/plan/`，设计中间产物（素材、图片等）在 `.yongchun/` 下按任务建目录；`.yongchun/` 只在主仓库根目录生成一份，所有分支与任务 worktree 共用，在 worktree 内执行时仍写入主仓库根，不在 worktree 内创建副本；`.yongchun/` 已整体加入 `.gitignore`，不提交。
+- 任务开发的本地文档统一放在主仓库根目录的 `.yongchun/`：讨论草稿在 `.yongchun/drafts/`，决策详细记录在 `.yongchun/decisions/`，实施计划在 `.yongchun/plan/`，设计中间产物（素材、图片等）在 `.yongchun/` 下按任务建目录；`.yongchun/` 只在主仓库根目录生成一份，所有分支与任务 worktree 共用，在 worktree 内执行时仍写入主仓库根，不在 worktree 内创建副本；`.yongchun/` 已整体加入 `.gitignore`，不提交。
 - 临时种子数据与 mock 快照、运行日志与调试产物放在 `output/` 或仓库忽略目录，不提交；mock 快照只用于本地调试，不作为验证通过的依据。
 - 验证优先使用真实依赖与真实数据，见[补充测试与验证](testing.md)。
 

@@ -20,7 +20,7 @@ skill:
 
 - 先盘点、后迁移：先产出每篇文档的目标位置与处置，再动文件；盘点完成前不删除、不覆盖。
 - 只迁移、合并与拆分，不改写产品与技术结论；结论有误或缺漏时记入待确认项，按各自 runbook 处理。
-- 跨版本生效的指导性规范进 `docs/ai/product/`、`docs/ai/technical/`；未实现内容进 `.yongchun/versions/<版本>/`；进行中的草案移到 `.yongchun/drafts/`；两者都不留在 `docs/`；流程留在 runbook 仓库，不写进 `docs/`。
+- 跨版本生效的指导性规范进 `docs/ai/product/`、`docs/ai/technical/`；未实现内容进 `.yongchun/versions/<版本>/`；进行中的草案移到 `.yongchun/drafts/`；决策详细记录写到 `.yongchun/decisions/`，`docs/decisions/` 只保留对未来的指引；流程留在 runbook 仓库，不写进 `docs/`。
 - 同一结论只保留一处；重复内容合并到承载文档，其余位置改为链接。
 - 用 `git mv` 迁移以保留历史；一次提交只做一类处置，便于回滚。
 - 无法判断归属或版本的文档先列入待确认项，不凭猜测归档。
